@@ -1,0 +1,2 @@
+{"name":"土耳其语，从零开始","short_name":"土耳其语","description":"给零基础中文母语者的土耳其语入门：字母、课程、复习、记忆法。","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#d90b16","lang":"zh-CN",
+"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

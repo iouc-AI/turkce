@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d90b16">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="土耳其语">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>土耳其语入门</title>
+<meta name="claude:search" content="给零基础中文母语者的土耳其语学习网页。包含 29 个字母的发音表、十节入门课程（单词卡、语法说明、选择题、听音选词、拼写和排句练习）、按间隔重复安排的单词复习，以及演示元音和谐的词尾拼接工具，还有教会和分享福音常用词、可逐句跟读和挖空背诵的土耳其语主祷文，以及分五步讲解的互动福音桥梁图。每个单词配有谐音、图像、拆词或联想记忆钩子，每课有锁链故事，另有数字桩和记忆宫殿练习，可以写自己的联想或请 AI 出主意。红白配色，土耳其蓝绿点缀，类似闯关式背单词和语言学习 App。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17100f);--ink:light-dark(#1d1414,#f6eeee);--red:light-dark(#d90b16,#b8101a);--tq:light-dark(#0b8794,#45c9d6);--soft:light-dark(#f8f2f1,#241918);--line:light-dark(#eadfdd,#3b2c2b);--mute:light-dark(#6b5c5b,#bcaaa9);--ok:light-dark(#0a7f52,#46d69e);--bad:light-dark(#c03a0a,#ff9466)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+header{background:var(--red);color:#fff;padding:22px max(5vw,16px) 0;position:relative;overflow:hidden}
+header svg.tile{position:absolute;right:-30px;top:-30px;width:240px;height:240px;opacity:.16;pointer-events:none}
+.top{max-width:900px;margin:0 auto;position:relative}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700}
+.sub{margin:0 0 16px;opacity:.92}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:16px;font-size:15px}
+.stats b{font-size:22px;margin-right:4px}
+.stats label{display:flex;align-items:center;gap:6px;cursor:pointer;margin-left:auto}
+.stats input{width:20px;height:20px;accent-color:#fff}
+#sync{font-size:13px;opacity:.85;width:100%}
+nav{display:flex;gap:4px;max-width:900px;margin:0 auto;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:500;min-height:44px}
+nav a.on{background:var(--bg);color:var(--red)}
+:root[data-theme=dark] nav a.on,:root:not([data-theme=light]) nav a.on{color:light-dark(var(--red),#fff)}
+main{max-width:900px;margin:0 auto;padding:24px max(5vw,16px) 64px}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0 0 8px}
+h3{font-size:19px;margin:22px 0 6px}
+.mute{color:var(--mute)}
+.tr{font-family:Rubik,system-ui,sans-serif}
+.path{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.path a{display:flex;align-items:center;gap:14px;padding:14px 16px;border:2px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;background:var(--bg)}
+.path a:hover{border-color:var(--tq)}
+.path small{display:block;color:var(--mute);font-size:14px}
+.path b{font-size:18px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);font-size:18px}
+.done .num{background:var(--red);color:#fff}
+.next a{border-color:var(--tq);background:var(--soft)}
+.next .num{background:var(--tq);color:#fff}
+.path em{margin-left:auto;font-style:normal;color:var(--tq);font-weight:700;flex:none}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin:4px 0 22px}
+.bar i{display:block;height:100%;background:var(--tq);border-radius:9px;transition:width .3s}
+.card{border:2px solid var(--line);border-radius:20px;padding:28px 20px;text-align:center;background:var(--soft)}
+.big{font-size:clamp(34px,8vw,54px);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.zh{font-size:22px;margin-top:10px}
+.note{color:var(--mute);margin:10px 0 0}
+.spk{border:0;background:var(--tq);color:#fff;border-radius:999px;padding:8px 18px;min-height:44px;margin-top:12px;font-weight:500}
+.spk.lg{font-size:22px;padding:18px 34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.row>*{flex:1 1 140px}
+.pri,.ghost,.opt{min-height:48px;border-radius:14px;padding:10px 16px;font-weight:500}
+.pri{background:var(--red);color:#fff;border:0}
+.pri:disabled{opacity:.45;cursor:default}
+.ghost{background:transparent;border:2px solid var(--line)}
+.ghost:disabled{opacity:.4}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:18px}
+.opt{background:var(--bg);border:2px solid var(--line);text-align:start;font-size:18px}
+.opt:hover:not(:disabled){border-color:var(--tq)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.prompt{font-size:15px;color:var(--mute);margin:0 0 6px}
+.q{font-size:clamp(26px,6vw,38px);font-weight:700;line-height:1.15;margin:0 0 4px;overflow-wrap:anywhere}
+.fb{margin-top:18px;padding:14px 16px;border-radius:14px;font-weight:500}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--bg));color:var(--ok)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 15%,var(--bg));color:var(--bad)}
+.fb span{color:var(--ink);font-weight:400}
+input[type=text]{width:100%;font-size:20px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);margin-top:16px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.keys button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--soft);font-size:18px}
+.built{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin-top:14px}
+.toks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tok{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:18px}
+.tok.used{visibility:hidden}
+.gram{line-height:1.75}
+.gram table{border-collapse:collapse;margin:8px 0;width:100%}
+.gram td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.gram b,.hl{color:var(--red)}
+:root[data-theme=dark] .gram b,:root[data-theme=dark] .hl{color:#ff6b72}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gram b,:root:not([data-theme=light]) .hl{color:#ff6b72}}
+.ex{background:var(--soft);border-radius:12px;padding:10px 14px}
+.sents{list-style:none;padding:0;display:grid;gap:8px}
+.sents li{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px}
+.sents .spk{margin:0;flex:none;padding:6px 14px}
+.ab{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:16px}
+.ab button{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 4px;min-height:84px}
+.ab button.sp{border-color:var(--tq);background:var(--soft)}
+.ab button.on{border-color:var(--red)}
+.ab b{display:block;font-size:28px;line-height:1.1}
+.ab small{color:var(--mute);font-size:13px}
+.abd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:center;text-align:start}
+.abd .big{grid-row:span 3;font-size:64px}
+.boxes{display:flex;gap:6px;align-items:flex-end;height:90px;margin:12px 0 4px}
+.boxes div{flex:1;background:var(--tq);border-radius:6px 6px 0 0;min-height:3px}
+.boxl{display:flex;gap:6px;font-size:13px;color:var(--mute)}
+.boxl span{flex:1;text-align:center}
+.pieces{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0}
+.pc{border-radius:10px;padding:6px 10px;text-align:center}
+.pc b{display:block;font-size:clamp(24px,6vw,36px);line-height:1.1}
+.pc small{font-size:13px}
+.k-root{background:var(--soft)}
+.k-pl{background:color-mix(in srgb,var(--tq) 22%,var(--bg))}
+.k-pos{background:color-mix(in srgb,#e8a600 26%,var(--bg))}
+.k-cs{background:color-mix(in srgb,var(--red) 18%,var(--bg))}
+.k-cop{background:color-mix(in srgb,#6a5acd 22%,var(--bg))}
+.why{padding-left:20px}
+.why li{margin:4px 0}
+.ctl{display:grid;gap:14px;margin-top:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg span{width:100%;font-size:14px;color:var(--mute)}
+.seg button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.seg button.on{border-color:var(--tq);background:var(--tq);color:#fff}
+.harm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.harm div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.empty{text-align:center;padding:40px 16px;background:var(--soft);border-radius:20px}
+.empty a{display:inline-block;margin-top:12px;background:var(--red);color:#fff;text-decoration:none;padding:12px 22px;border-radius:14px}
+
+.hook{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:16px;border:2px dashed color-mix(in srgb,var(--tq) 55%,transparent)}
+.hook .pic{font-size:40px;line-height:1;flex:none}
+.hook>div{flex:1}
+.tag{display:inline-block;background:var(--tq);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;margin-right:4px;font-weight:500}
+.tag.t2{background:#b77d00}
+.mine{margin-top:6px}
+.link{background:none;border:0;color:var(--tq);text-decoration:underline;min-height:44px;padding:0 4px;margin-top:6px;font-weight:500}
+.ed{text-align:start;margin-top:12px}
+textarea{width:100%;font:16px/1.5 inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;margin-top:6px;resize:vertical}
+.ai{list-style:none;padding:0;display:grid;gap:8px;margin:10px 0 0}
+.ai li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ai li .t{flex:1 1 200px}
+.ai button,.reveal{min-height:44px;border-radius:10px;border:2px solid var(--tq);background:transparent;color:var(--tq);padding:0 14px;font-weight:500}
+.story{font-size:17px;line-height:2.1;background:var(--soft);border-radius:14px;padding:14px 16px}
+.sw{border:0;background:color-mix(in srgb,var(--tq) 20%,transparent);color:inherit;border-radius:8px;padding:1px 6px;font:700 inherit Rubik,sans-serif;font-size:inherit;line-height:1.5}
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:14px}
+.meth div{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.meth b{display:block;color:var(--red);font-size:18px}
+.pegs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:8px;margin-top:12px}
+.pegs button{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px;text-align:start;font-size:14px;line-height:1.45}
+.pegs .pic{font-size:30px;display:block}
+.pegs b{font-size:20px}
+.pal{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.pal li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;background:var(--soft);border-radius:14px;padding:10px 12px}
+.pal .num{width:36px;height:36px;font-size:15px;background:var(--red);color:#fff}
+.pal input{margin:0;font-size:16px;padding:6px 10px}
+.pal .loc{font-weight:700}
+.prl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.prl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;background:var(--soft);border-radius:14px;padding:10px 12px;border:2px solid transparent}
+.prl li.cur{border-color:var(--tq)}
+.prl .spk{margin:0;padding:0;width:44px;height:44px}
+.prl .t{font-size:19px;font-weight:700;line-height:1.4}
+.prl .bd{font-size:14px;color:var(--mute);margin-top:4px}
+.gap{display:inline-block;min-width:2.5em;border-bottom:2px solid var(--tq);color:transparent}
+.fl{color:var(--tq)}
+.prl button.rv{border:0;background:none;padding:0;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.brw{background:var(--soft);border-radius:20px;overflow:hidden;margin-top:12px}
+.brw svg{display:block;width:100%;height:auto}
+.brw [data-min],.brw [data-only]{transition:opacity .5s}
+#walker{transition:transform 1.2s ease}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.steps button{flex:1 1 52px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.steps button.on{background:var(--red);border-color:var(--red);color:#fff}
+.verse{border-left:4px solid var(--tq);padding:6px 12px;margin:10px 0;background:var(--bg);border-radius:0 10px 10px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="50" r="44"/><path d="M50 6 61 39 94 50 61 61 50 94 39 61 6 50 39 39Z"/><path d="M19 19 50 32 81 19 68 50 81 81 50 68 19 81 32 50Z"/><circle cx="50" cy="50" r="10"/></g></svg>
+<div class="top">
+<h1>土耳其语，从零开始</h1>
+<p class="sub">字母、十节课、复习、记忆法、主祷文与福音桥梁</p>
+<div class="stats">
+<span><b id="st-streak">0</b>天连续</span>
+<span><b id="st-due">0</b>个待复习</span>
+<span><b id="st-words">0</b>个已学单词</span>
+<label><input type="checkbox" id="slow">慢速朗读</label>
+<span id="sync">进度保存在这台设备上，离线也能用</span>
+</div>
+</div>
+<nav id="nav">
+<a href="#lessons" data-r="lessons">课程</a>
+<a href="#alphabet" data-r="alphabet">字母</a>
+<a href="#review" data-r="review">复习</a>
+<a href="#memory" data-r="memory">记忆法</a>
+<a href="#faith" data-r="faith">信仰</a>
+<a href="#suffix" data-r="suffix">词尾</a>
+</nav>
+</header>
+<main id="main"><p class="mute">加载中…</p></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const AB=[
+['A','a','a','像"啊"','araba','汽车'],['B','b','be','同英语 b','balık','鱼'],['C','c','ce','像英语 jam 的 j，不读"次"','cami','清真寺'],
+['Ç','ç','çe','像"吃"的 ch','çay','茶'],['D','d','de','同英语 d','deniz','海'],['E','e','e','像"诶"','ev','房子'],
+['F','f','fe','同拼音 f','fil','大象'],['G','g','ge','像英语 go 的 g','göz','眼睛'],['Ğ','ğ','yumuşak ge','本身几乎不发音，把前面的元音拉长','dağ','山'],
+['H','h','he','比拼音 h 轻','hayır','不'],['I','ı','ı','没有点！像拼音 zi、si 里的 i，嘴角放松','ılık','温热的'],['İ','i','i','有点，像"衣"','iyi','好'],
+['J','j','je','像英语 measure 里的 s','jeton','代币'],['K','k','ke','像拼音 k','kedi','猫'],['L','l','le','同拼音 l','limon','柠檬'],
+['M','m','me','同拼音 m','masa','桌子'],['N','n','ne','同拼音 n','nar','石榴'],['O','o','o','像"哦"，嘴圆','okul','学校'],
+['Ö','ö','ö','嘴唇圆起来发"诶"','öğrenci','学生'],['P','p','pe','像拼音 p','para','钱'],['R','r','re','舌尖轻轻弹一下','renk','颜色'],
+['S','s','se','像"丝"的 s','su','水'],['Ş','ş','şe','像"诗"的 sh','şeker','糖'],['T','t','te','像拼音 t','tavuk','鸡'],
+['U','u','u','像"乌"','uçak','飞机'],['Ü','ü','ü','像拼音 ü，"鱼"','üzüm','葡萄'],['V','v','ve','上齿轻碰下唇，同英语 v','var','有'],
+['Y','y','ye','像"耶"的 y','yol','路'],['Z','z','ze','像英语 zoo 的 z','zaman','时间']];
+const SPECIAL='ÇĞIİÖŞÜ';
+
+const L=[
+{id:1,tr:'Merhaba',zh:'打招呼',words:[
+['merhaba','你好','最通用的问候，什么时候都能用'],['günaydın','早上好','gün 白天 + aydın 明亮'],['iyi akşamlar','晚上好','傍晚以后见面或告别时都可以说'],
+['nasılsın?','你好吗？','对朋友用；对长辈或陌生人说 nasılsınız?'],['iyiyim','我很好','iyi 好 + -yim 我是'],['teşekkür ederim','谢谢','随意一点可以说 sağ ol'],
+['lütfen','请','放在句尾也行：Bir çay lütfen.'],['evet','是的',''],['hayır','不是',''],['hoşça kal','再见（离开的人说）','留下的人回答 güle güle']],
+sents:[['Merhaba, nasılsın?','你好，你好吗？'],['İyiyim, teşekkür ederim.','我很好，谢谢。']],
+gram:`<h3>怎么写就怎么读</h3><p>土耳其语用拉丁字母，<b>每个字母只有一个读音</b>，没有不发音的字母，也<b>没有声调</b>。看到新词，按字母一个个读出来就对了。</p><p>重音一般落在<b>最后一个音节</b>：teşek<b>kür</b>、günay<b>dın</b>。少数常用词例外，比如 <b>mer</b>haba、<b>lüt</b>fen、<b>e</b>vet。</p><p>先到"字母"页把 ç ş ğ ı ö ü 这几个特殊字母听一遍，会轻松很多。</p>`},
+{id:2,tr:'Tanışma',zh:'自我介绍',words:[
+['ben','我',''],['sen','你',''],['o','他／她／它','土耳其语不区分他和她'],['adım','我的名字','ad 名字 + -ım 我的'],['adın ne?','你叫什么名字？',''],
+['memnun oldum','很高兴认识你',''],['nerelisin?','你是哪里人？',''],['Çinliyim','我是中国人','Çin 中国 + -li 某地的人 + -yim 我是'],
+['Türk','土耳其人',''],['öğrenciyim','我是学生','öğrenci 学生 + -yim 我是'],['öğretmen','老师','']],
+sents:[['Benim adım Ayşe.','我的名字叫艾谢。'],['Sen nerelisin?','你是哪里人？'],['Ben Çinliyim.','我是中国人。']],
+gram:`<h3>"我是"是一个词尾</h3><p>土耳其语没有单独的"是"字，而是把"我是""你是"变成词尾，接在名词后面：</p><table><tr><td class="tr">öğrenci<b>yim</b></td><td>我是学生</td></tr><tr><td class="tr">öğrenci<b>sin</b></td><td>你是学生</td></tr><tr><td class="tr">öğrenci</td><td>他／她是学生（什么都不加）</td></tr></table><p>词以元音结尾时，中间加一个 <b>y</b> 连接：öğrenci-<b>y</b>-im。</p><p>词尾里的元音会跟着前面的词变，叫"元音和谐"：Çinli<b>yim</b>、Türk<b>üm</b>。第 5 课细讲。</p>`},
+{id:3,tr:'Sayılar',zh:'数字',words:[
+['bir','一',''],['iki','二',''],['üç','三',''],['dört','四',''],['beş','五',''],['altı','六',''],['yedi','七',''],['sekiz','八',''],['dokuz','九',''],
+['on','十','11 = on bir，12 = on iki'],['yirmi','二十','25 = yirmi beş'],['yüz','一百',''],['bu','这个',''],['kaç para?','多少钱？','kaç 多少 + para 钱']],
+sents:[['Bu kaç para?','这个多少钱？'],['On beş lira.','十五里拉。']],
+gram:`<h3>数字和中文一样拼</h3><p>十一就是"十 一" <b>on bir</b>，二十五就是"二十 五" <b>yirmi beş</b>，一百二十三是 <b>yüz yirmi üç</b>。</p><p>数字后面的名词<b>不用复数</b>：<span class="tr">iki çay</span>（两杯茶），不说 iki çaylar。这点也和中文一样。</p>`},
+{id:4,tr:'Kafede',zh:'在咖啡馆',words:[
+['çay','茶','土耳其人每天都喝，用郁金香形小玻璃杯'],['kahve','咖啡',''],['su','水',''],['ekmek','面包',''],['peynir','奶酪',''],['yumurta','鸡蛋',''],
+['şeker','糖',''],['istiyorum','我想要','istemek 想要'],['hesap','账单',''],['afiyet olsun','祝你好胃口','别人吃饭时说']],
+sents:[['Bir çay lütfen.','请来一杯茶。'],['Su istiyorum.','我想要水。'],['Hesap lütfen.','请结账。']],
+gram:`<h3>没有冠词，动词放最后</h3><p>土耳其语没有 a、the 这样的冠词。<b>bir</b>（一）可以当"一个"用：<span class="tr">bir kahve</span> 一杯咖啡。</p><p>语序是<b>主语 – 宾语 – 动词</b>，动词总在句子最后：</p><p class="ex"><span class="tr">(Ben) su istiyorum.</span> ＝ 我 水 想要 → 我想要水。</p><p>动词的词尾已经说明了是"我"，所以 ben 常常省略。</p>`},
+{id:5,tr:'Çoğul',zh:'复数与元音和谐',words:[
+['kitap','书',''],['ev','房子',''],['kedi','猫',''],['köpek','狗',''],['araba','汽车',''],['çocuk','孩子',''],['kalem','笔',''],['masa','桌子',''],
+['kitaplar','一些书','最后元音 a → -lar'],['evler','一些房子','最后元音 e → -ler'],['ve','和','']],
+sents:[['Kediler ve köpekler.','猫和狗。'],['Çocuklar evde.','孩子们在家。']],
+gram:`<h3>元音和谐：词尾跟着词走</h3><p>土耳其语有 8 个元音，分成两组：</p><table><tr><td>后元音</td><td class="tr"><b>a ı o u</b></td></tr><tr><td>前元音</td><td class="tr"><b>e i ö ü</b></td></tr></table><p>复数词尾有两个样子：<b>-lar</b> 和 <b>-ler</b>。看词里<b>最后一个元音</b>：是后元音就用 -lar，是前元音就用 -ler。</p><table><tr><td class="tr">kit<b>a</b>p → kitap<b>lar</b></td><td class="tr">ev → ev<b>ler</b></td></tr><tr><td class="tr">ok<b>u</b>l → okul<b>lar</b></td><td class="tr">g<b>ö</b>z → göz<b>ler</b></td></tr></table><p>到"词尾工具"里随便输入一个词，可以看到每一步是怎么选的。</p>`},
+{id:6,tr:'Nerede?',zh:'在哪里',words:[
+['nerede?','在哪里？',''],['burada','在这里',''],['orada','在那里',''],['tuvalet','厕所',''],['otel','酒店',''],['havalimanı','机场','hava 空气 + liman 港口'],
+['istasyon','车站',''],['var','有',''],['yok','没有',''],['evde','在家','ev 房子 + -de 在…里'],['otelde','在酒店','']],
+sents:[['Tuvalet nerede?','厕所在哪里？'],['Burada su var mı?','这里有水吗？'],['Ben oteldeyim.','我在酒店。']],
+gram:`<h3>"在……"也是词尾</h3><p>中文说"在家"，土耳其语把"在"接在后面：<b>ev-de</b>。这个词尾有四个样子：-de、-da、-te、-ta。</p><p>元音：最后元音是前元音用 e，后元音用 a（和复数一样）：ev<b>de</b>、okul<b>da</b>。</p><p>辅音：词以清辅音 f s t k ç ş h p 结尾时，d 变成 t：kitap<b>ta</b>、sokak<b>ta</b>。这 8 个清辅音可以记成一句口诀 <b class="tr">fıstıkçı şahap</b>（卖开心果的沙哈普）。</p><h3>var 和 yok</h3><p><b>var</b> 是"有、存在"，<b>yok</b> 是"没有"。变成问句加 <b>mı</b>：<span class="tr">Su var mı?</span> 有水吗？</p>`},
+{id:7,tr:'Aile',zh:'家人',words:[
+['anne','妈妈',''],['baba','爸爸',''],['kardeş','兄弟姐妹',''],['eş','配偶',''],['aile','家庭',''],['arkadaş','朋友',''],
+['annem','我妈妈','anne + -m'],['babam','我爸爸','baba + -m'],['arkadaşım','我的朋友','arkadaş + -ım'],['ailen','你的家人','aile + -n']],
+sents:[['Bu benim annem.','这是我妈妈。'],['Senin adın ne?','你叫什么名字？'],['Arkadaşım Türk.','我的朋友是土耳其人。']],
+gram:`<h3>"我的""你的"也是词尾</h3><table><tr><td>词以元音结尾</td><td class="tr">anne<b>m</b> 我妈妈 · anne<b>n</b> 你妈妈</td></tr><tr><td>词以辅音结尾</td><td class="tr">arkadaş<b>ım</b> 我的朋友 · göz<b>üm</b> 我的眼睛</td></tr></table><p>以辅音结尾时先加一个元音。这个元音有四个样子 ı i u ü，叫四向元音和谐：</p><table><tr><td class="tr">a ı → ı</td><td class="tr">e i → i</td><td class="tr">o u → u</td><td class="tr">ö ü → ü</td></tr></table><p>想强调时前面再加 <b>benim</b>（我的）或 <b>senin</b>（你的）：<span class="tr">benim annem</span>。</p>`},
+{id:8,tr:'Şimdi',zh:'现在进行时',words:[
+['geliyorum','我来了','gelmek 来'],['gidiyorum','我要走了','gitmek 去，t 变成 d'],['yapıyorum','我在做','yapmak 做'],['anlıyorum','我懂','anlamak 懂'],
+['anlamıyorum','我不懂','中间的 -mı- 表示否定'],['konuşuyorum','我在说','konuşmak 说'],['biliyorum','我知道','bilmek 知道'],['bilmiyorum','我不知道',''],
+['Türkçe','土耳其语',''],['biraz','一点',''],['tekrar','再一次',''],['daha yavaş','慢一点','']],
+sents:[['Biraz Türkçe konuşuyorum.','我会说一点土耳其语。'],['Anlamıyorum, tekrar lütfen.','我听不懂，请再说一遍。'],['Daha yavaş lütfen.','请说慢一点。']],
+gram:`<h3>-iyor：正在做</h3><p>动词原形以 -mek 或 -mak 结尾。去掉它，加 <b>-iyor</b>，再加人称：</p><table><tr><td class="tr">gel-<b>iyor</b>-um</td><td>我来</td></tr><tr><td class="tr">gel-<b>iyor</b>-sun</td><td>你来</td></tr><tr><td class="tr">gel-<b>iyor</b></td><td>他／她来</td></tr></table><p>-iyor 里的 i 也按四向元音和谐变：konuş-<b>uyor</b>-um、yap-<b>ıyor</b>-um。动词以元音结尾时，这个元音被吞掉：anla → anl<b>ıyor</b>um。</p><p>否定在中间加 <b>m</b> 和一个元音：anla-<b>mı</b>-yor-um 我不懂，bil-<b>mi</b>-yor-um 我不知道。</p><p>一个词就是中文一整句：<b class="tr">anlamıyorum</b> ＝ 我 不 懂。</p>`},
+{id:9,tr:'İman',zh:'信仰基本词',words:[
+['Tanrı','上帝','土耳其基督徒通常说 Tanrı'],['İsa Mesih','耶稣基督',''],['Rab','主','经文里常写作 RAB'],['Kutsal Ruh','圣灵','kutsal 神圣 + ruh 灵'],
+['Kutsal Kitap','圣经','kutsal 神圣 + kitap 书'],['İncil','福音书、新约',''],['kilise','教会、教堂',''],['dua','祷告',''],['sevgi','爱',''],
+['iman','信心',''],['günah','罪',''],['haç','十字架',''],['Amin','阿们','']],
+sents:[['Tanrı sevgidir.','神就是爱。'],['Kutsal Kitap okuyorum.','我在读圣经。'],['Kilise burada.','教会在这里。']],
+gram:`<h3>用对方听得懂的词</h3><p>土耳其人大多是穆斯林，很多词他们都认识，但理解不一样。土耳其的基督徒一般这样说：</p><table><tr><td class="tr"><b>Tanrı</b></td><td>上帝。日常口语里的 Allah 大家也都懂，但教会里多用 Tanrı。</td></tr><tr><td class="tr"><b>İsa Mesih</b></td><td>耶稣基督。穆斯林知道 İsa 是一位先知；加上 Mesih（弥赛亚）就说明他是基督。</td></tr><tr><td class="tr"><b>İncil</b></td><td>穆斯林知道 İncil 是一本圣书，可以从这里开始聊。</td></tr></table><h3>"是"可以放在词尾：-dir</h3><p><span class="tr">Tanrı sevgi<b>dir</b>.</span> 神<b>是</b>爱。-dir 用在下定义、讲道理的句子里，它的元音也按四向和谐变：-dir、-dır、-dur、-dür，遇到清辅音还会变成 -tir 等。</p><p>宣教先从交朋友开始：尊重对方的信仰，多听、多问，少争论。</p>`},
+{id:10,tr:'Müjde',zh:'分享福音',words:[
+['müjde','好消息、福音',''],['kurtuluş','救恩','kurtulmak 得救'],['lütuf','恩典',''],['esenlik','平安','圣经里问安用这个词'],['vaftiz','洗礼',''],
+['kardeşim','我的弟兄／姊妹','教会里互相这样称呼'],['inanıyorum','我相信','inanmak 相信，要接 -e／-a'],['seviyor','他爱、她爱','sevmek 爱'],['dua ediyorum','我在祷告','dua etmek 祷告'],
+['birlikte','一起',''],['Tanrı seni kutsasın','愿神赐福你','kutsamak 赐福'],['Mesih dirildi!','基督复活了！','复活节问候，回答 Gerçekten dirildi! 真的复活了']],
+sents:[['Tanrı seni seviyor.','神爱你。'],["İsa Mesih'e inanıyorum.",'我相信耶稣基督。'],['Senin için dua ediyorum.','我为你祷告。'],['Birlikte dua edelim.','我们一起祷告吧。']],
+gram:`<h3>名词 + etmek ＝ 做某事</h3><p>很多动作是"名词 + etmek（做）"：<b class="tr">dua etmek</b> 祷告、teşekkür etmek 感谢。变化只发生在 etmek 上：dua <b>ediyorum</b> 我在祷告（t 在元音前变成 d）。</p><h3>相信"谁"：用 -e／-a</h3><p>inanmak 要求对象加"往…"的词尾：<span class="tr">İsa Mesih<b>'e</b> inanıyorum</span>。人名、地名接词尾时中间加一个撇号 '。</p><h3>两个祝福的句式</h3><table><tr><td class="tr">kutsa-<b>sın</b></td><td>愿（他）……：Tanrı seni kutsasın 愿神赐福你</td></tr><tr><td class="tr">ed-<b>elim</b></td><td>我们……吧：Birlikte dua edelim 我们一起祷告吧</td></tr></table><p><b class="tr">seni</b> 是"你"的宾格：Tanrı seni seviyor 神爱你。</p>`}];
+
+/* 记忆钩子：[方法, 内容, 图] */
+const M={
+'merhaba':['谐音','"麦哈巴"：见面先递一把麦子，哈哈一笑说 merhaba。','👋'],
+'günaydın':['拆词','gün 太阳、白天 + aydın 明亮：太阳亮了，就是早上好。','🌅'],
+'iyi akşamlar':['谐音','akşam 像"暗沙满"：天暗了，沙漠里满天星星，晚上好。iyi 是"好"。','🌙'],
+'nasılsın?':['谐音','"那思了心？"——那么久没见，思念了吧，你好吗？',''],
+'iyiyim':['联想','iyi 读"伊伊"，好上加好；后面的 -yim 是"我是"：我是好的。','👍'],
+'teşekkür ederim':['谐音','"铁谢酷，爱得令"：铁哥们说谢谢你，酷到爱得不行。','🙏'],
+'lütfen':['谐音','"驴特粉"：小驴特别粉你，请你摸摸它。',''],
+'evet':['联想','开头像中文点头时的"诶——"：诶，对的！','✅'],
+'hayır':['联想','像摇头时叹气的"嗨哟——"：嗨哟，不是不是。','❌'],
+'hoşça kal':['拆词','kal 是"留下"：你好好留下（hoşça kal），我先走了。',''],
+'ben':['谐音','"本"：本人就是我。','🙋'],
+'sen':['谐音','"森"：我指着森林里的你。','👉'],
+'o':['图像','嘴巴张成圆圆的 o，朝远处那个人努嘴：他／她。',''],
+'adım':['拆词','ad 名字 + ım 我的。英语 address 也是"写名字的地方"。','📛'],
+'adın ne?':['联想','ne 就像中文的"呢"：你的名字呢？','❓'],
+'memnun oldum':['谐音','memnun 像"满门"：认识你，我满门都高兴。','😊'],
+'nerelisin?':['拆词','nere 哪里 + li 那里的人 + sin 你是：你是哪里的人？',''],
+'Çinliyim':['拆词','Çin 就是 China 去掉尾巴，+ li 人 + yim 我是。','🇨🇳'],
+'Türk':['类比','和英语 Turk 一样，Turkey 就是"Türk 人的地方"。','🇹🇷'],
+'öğrenciyim':['拆词','öğren 学 + ci 做这事的人（像"者"）= 学者 → 学生，+ yim 我是。','🎒'],
+'öğretmen':['拆词','öğret 教 + men，想成英语 men：教书的 men = 老师。','🧑‍🏫'],
+'bir':['数字桩','1 像蜡烛。"比尔"举着 1 根蜡烛。','🕯️'],
+'iki':['数字桩','2 像鸭子。两只鸭子"一起"（iki）游。','🦆'],
+'üç':['数字桩','3 像耳朵。耳朵里钻进一条"鱼吃"（üç）东西。','👂'],
+'dört':['数字桩','4 像帆船。帆船上装满"豆儿特"（dört）别多。','⛵'],
+'beş':['数字桩','5 像钩子。钩子钩起一枚"贝诗"（beş）——刻着诗的贝壳。','🪝'],
+'altı':['数字桩','6 像勺子。勺子舀起"阿尔泰"（altı）山上的雪。','🥄'],
+'yedi':['数字桩','7 像镰刀。镰刀割下一片"叶迪"（yedi）。','🍃'],
+'sekiz':['数字桩','8 像葫芦。葫芦里"塞 key 子"（sekiz）——塞了一把钥匙。','🔑'],
+'dokuz':['数字桩','9 像气球。气球上写着"多酷兹"（dokuz）。','🎈'],
+'on':['数字桩','10 像球棒和球。十个开关全部按到 on。','🔟'],
+'yirmi':['谐音','"一耳米"：二十粒米塞进一只耳朵里。',''],
+'yüz':['联想','yüz 也是"脸"：一百张脸同时看着你。','💯'],
+'bu':['联想','像中文"不"，但意思是"这个"：不要那个，要这个！','👇'],
+'kaç para?':['谐音','para "爬啦"——钱爬走啦，多少钱？','💰'],
+'çay':['联想','和中文"茶"同源，读音也像"柴"：一捆柴烧一壶茶。','🍵'],
+'kahve':['联想','和"咖啡"同一个来源：kahve → café → 咖啡。','☕'],
+'su':['谐音','"苏"——苏州的水；喝水时嘴里"嘘"一声。','💧'],
+'ekmek':['谐音','"爱克麦克"：麦克爱吃面包。','🍞'],
+'peynir':['谐音','"陪你儿"：奶酪陪你啃面包。','🧀'],
+'yumurta':['谐音','"鱼目塔"：鸡蛋垒成一座像鱼眼睛的塔。','🥚'],
+'şeker':['联想','和英语 sugar 同源；"谢客"：拿糖招待客人。','🍬'],
+'istiyorum':['拆词','iste 想要 + iyor 正在 + um 我：我正想要。',''],
+'hesap':['谐音','"喝撒"：喝完撒手，叫服务员拿账单。','🧾'],
+'afiyet olsun':['谐音','"阿菲爷特地说"：阿菲爷爷特地祝你吃好。','🍽️'],
+'kitap':['谐音','"给他扑"：一本厚书扑到他脸上。','📚'],
+'ev':['谐音','"爱屋"：爱屋及乌，屋就是 ev。','🏠'],
+'kedi':['谐音','"可滴"：可爱得要滴水的小猫。','🐈'],
+'köpek':['谐音','"可怕克"：狗一叫，客人觉得可怕。','🐕'],
+'araba':['谐音','"阿拉伯"：阿拉伯王子开着汽车。','🚗'],
+'çocuk':['谐音','"丑丑可"：小孩丑丑的但可爱。','🧒'],
+'kalem':['谐音','"卡了"：写字写到一半，笔卡了。','✏️'],
+'masa':['谐音','"马撒"：一匹马在桌子上撒欢。',''],
+'kitaplar':['类比','词尾像火车车厢：kitap 车头后面挂一节 lar，就变成很多书。',''],
+'evler':['类比','ev 车头是前元音 e，挂的车厢也要是浅色的 ler。',''],
+'ve':['谐音','"喂"：喂，还有你和我。','➕'],
+'nerede?':['谐音','nere 很像中文"哪儿"：在哪儿呢？','🧭'],
+'burada':['拆词','bu 这 + ra 地方 + da 在：在这个地方。bu 第 3 课学过。','📍'],
+'orada':['拆词','o 那 + ra 地方 + da 在：在那个地方。',''],
+'tuvalet':['联想','法语 toilette、英语 toilet，一听就懂。','🚻'],
+'otel':['联想','英语 hotel 去掉 h。','🏨'],
+'havalimanı':['拆词','hava 空气 + liman 港口 = 空港 → 机场。','✈️'],
+'istasyon':['联想','英语 station 前面加个 i。','🚉'],
+'var':['谐音','"瓦"：头上有瓦，就是有。',''],
+'yok':['谐音','"哟，空的！"——打开柜子什么都没有。',''],
+'evde':['拆词','ev 房子 + de 在：在房子里 = 在家。','🏠'],
+'otelde':['拆词','otel + de：在酒店。',''],
+'anne':['谐音','"安妮"：妈妈的名字叫安妮。','👩'],
+'baba':['谐音','几乎就是中文"爸爸"。','👨'],
+'kardeş':['谐音','"卡的事"：卡住的事找兄弟姐妹。',''],
+'eş':['谐音','"爱施"：爱施予你的人是你的伴侣。','💍'],
+'aile':['谐音','"哎，一来"：哎，一家人一来就热闹了。','👨‍👩‍👧'],
+'arkadaş':['谐音','"阿卡大使"：朋友就是你的友好大使。','🤝'],
+'annem':['类比','-m 就像英语 my 的 m：anne + m = my mom。',''],
+'babam':['类比','baba + m = my dad。',''],
+'arkadaşım':['类比','辅音结尾先垫一个 ı 再加 m：my friend。',''],
+'ailen':['类比','-m 是我的，-n 是你的：ailen = your family。',''],
+'geliyorum':['联想','gel 像在招手"过来、过来"：gel gel！','🚶'],
+'gidiyorum':['联想','git 像英语 get out：出去 → 去。',''],
+'yapıyorum':['联想','yap 像英语 app：我在做一个 app。','🛠️'],
+'anlıyorum':['谐音','anla 像"安啦"：懂了，安啦！','💡'],
+'anlamıyorum':['拆词','中间多了 mı，就像中文加个"没"：我没懂。','🤷'],
+'konuşuyorum':['谐音','"口努使"：嘴巴努力使劲说话。','🗣️'],
+'biliyorum':['谐音','bil 像"比尔"：这事比尔知道。',''],
+'bilmiyorum':['拆词','bil + mi（没）：不知道。',''],
+'Türkçe':['拆词','Türk + çe 语言。同理 Çince 中文、İngilizce 英语。',''],
+'biraz':['拆词','bir 一 + az 少：一点点。',''],
+'tekrar':['谐音','"特可拉"：特别可以再拉一遍。','🔁'],
+'daha yavaş':['谐音','yavaş 像"压哇什"：压着步子慢慢走。','🐢'],
+'Tanrı':['联想','来自古突厥语 Tengri，"天"的意思，就是"腾格里沙漠"的腾格里：天上的神。','☁️'],
+'İsa Mesih':['联想','İsa 就是耶稣；Mesih 就是"弥赛亚"（Messiah），受膏者。',''],
+'Rab':['联想','和"拉比"（rabbi）来自同一个闪族词根，意思是"主人、主"。',''],
+'Kutsal Ruh':['拆词','kutsal 神圣 + ruh 灵。ruh 读起来像"如"：圣灵如风。','🕊️'],
+'Kutsal Kitap':['拆词','kutsal 神圣 + kitap 书（第 5 课）= 神圣的书。','📖'],
+'İncil':['联想','来自希腊语 euangelion（福音），经阿拉伯语变成 İncil。',''],
+'kilise':['联想','来自希腊语 ekklesia（召出来的会众），英语 ecclesiastical 也是它。','⛪'],
+'dua':['谐音','"嘟啊"：双手合十，嘟着嘴轻声祷告。','🙏'],
+'sevgi':['拆词','sev 爱（动词 sevmek）+ gi 变成名词 = 爱。',''],
+'iman':['谐音','像英语 I am on：我站在信心上。',''],
+'günah':['谐音','"跪哪"：犯了罪，该跪在哪里认罪？',''],
+'haç':['图像','两根木头一横一竖，"哈奇"地交叉在一起。','✝️'],
+'Amin':['联想','就是"阿们"（Amen）。',''],
+'müjde':['谐音','"妙极得"：妙极了的好消息。','📣'],
+'kurtuluş':['谐音','"苦脱路诗"：脱离苦路的一首诗——救恩。',''],
+'lütuf':['联想','和第 1 课 lütfen（请）同根：lütfen 本来就是"出于你的恩惠"。','🎁'],
+'esenlik':['拆词','esen 平安健康 + lik 变成名词 = 平安。',''],
+'vaftiz':['联想','来自希腊语 baptizo（浸入水中），和英语 baptize 同源。','💧'],
+'kardeşim':['拆词','kardeş（第 7 课）+ im 我的：我的弟兄姊妹。',''],
+'inanıyorum':['谐音','inan 像"一难"：一难又一难，我仍然相信。',''],
+'seviyor':['联想','和 sevgi（爱）同根：sev + iyor 正在爱。','❤️'],
+'dua ediyorum':['拆词','dua 祷告 + ediyorum 我在做：我在做祷告。',''],
+'birlikte':['拆词','bir 一（第 3 课）+ lik + te 在：在一起。','🤝'],
+'Tanrı seni kutsasın':['拆词','kutsa 赐福，和 kutsal 神圣同根；-sın 愿他……',''],
+'Mesih dirildi!':['联想','复活节早上互相问候：Mesih dirildi! 回答：Gerçekten dirildi!','🌅']};
+/* 锁链故事：**词** 标出本课单词 */
+const CH={
+1:'清晨推开门，太阳刚亮，**günaydın**。邻居挥手说 **merhaba**，问你 **nasılsın?** 你回答 **iyiyim**。他递来一杯茶，你说 **teşekkür ederim**。他问"再来一杯？"你点头说 **evet**，又想了想说 **hayır**，**lütfen** 别再倒了。到了傍晚你要离开，说 **iyi akşamlar**，挥手 **hoşça kal**。',
+2:'**ben** 走进教室，看见 **sen** 和 **o** 在聊天。我指着胸口的名牌说 **adım** 小明，然后问你 **adın ne?** 握手时说 **memnun oldum**。你问 **nerelisin?** 我说 **Çinliyim**，你说你是 **Türk**。我说 **öğrenciyim**，你笑着指了指讲台上的 **öğretmen**。',
+3:'市场里，摊主举着 **bir** 根蜡烛，旁边 **iki** 只鸭子，耳朵上挂着 **üç** 条鱼，**dört** 艘小帆船，**beş** 个钩子，**altı** 把勺子，**yedi** 把镰刀，**sekiz** 个葫芦，**dokuz** 个气球，**on** 根球棒。你拿起 **bu** 个，问 **kaç para?** 摊主说 **yirmi**；你嫌贵，他说那给你 **yüz** 张笑脸作赠品。',
+4:'咖啡馆里，先端上一杯 **çay**，又来一杯 **kahve**，还有一瓶 **su**。桌上有 **ekmek**、**peynir** 和 **yumurta**，你往茶里加 **şeker**。服务员说 **afiyet olsun**。你指着菜单说 **istiyorum** 这个。吃完要结账，他拿来 **hesap**。',
+5:'一辆 **araba** 停在 **ev** 门口，车里跳出一个 **çocuk**，抱着一只 **kedi**，后面追着一条 **köpek**。孩子冲到 **masa** 前，抓起 **kalem**，在一本 **kitap** 上画画。桌上其实堆满了 **kitaplar**，窗外是一排排 **evler**，猫 **ve** 狗都安静下来。',
+6:'你下飞机走出 **havalimanı**，坐车到 **istasyon**，再走到 **otel**。进门就问 **nerede?** 前台说厕所 **burada**，行李在 **orada**。你问"有水吗"，前台说 **var**，又说"有空房吗"——**yok**，你已经订好了。今晚你在 **otelde**，不在 **evde**。',
+7:'周末全 **aile** 聚会：**anne** 在厨房，**baba** 在看报，**kardeş** 在打游戏，我的 **eş** 在拍照，好 **arkadaş** 也来了。我拉着客人介绍：这是 **annem**，那是 **babam**，这是 **arkadaşım**，然后问他：**ailen** 好吗？',
+8:'土耳其朋友打电话：**geliyorum**！我说我也正 **gidiyorum**。到了他问我在 **yapıyorum** 什么，我说在学 **Türkçe**，会说 **biraz**。他一口气说了很多，我说 **anlamıyorum**，**tekrar**，**daha yavaş**。他慢慢说，我终于 **anlıyorum**。他问我明白了吗？我说 **biliyorum**；又问我明天几点？**bilmiyorum**。最后我们一起 **konuşuyorum** 到天黑。',
+9:'星期天你走进 **kilise**，墙上挂着 **haç**。牧师翻开 **Kutsal Kitap**，读 **İncil** 里的话：**Tanrı** 差 **İsa Mesih** 来，他是 **Rab**；**Kutsal Ruh** 像风一样吹过。大家低头 **dua**，求赦免 **günah**，求加添 **iman**，最后都感受到 **sevgi**，一起说 **Amin**。',
+10:'你带着 **müjde** 去见土耳其邻居，叫他一声 **kardeşim**。你告诉他耶稣的 **kurtuluş** 是白白的 **lütuf**，带来真正的 **esenlik**。他说"我也想 **vaftiz**"，你说 **inanıyorum**，神 **seviyor** 你。你们 **birlikte** 低头，你说 **dua ediyorum**，最后说 **Tanrı seni kutsasın**。复活节早上他发来短信：**Mesih dirildi!**'};
+/* 主祷文 */
+const PR=[
+['Göklerdeki Babamız,','我们在天上的父，','gök 天 + ler 复数 + deki 在…的 · baba 父 + mız 我们的'],
+['Adın kutsal kılınsın.','愿人都尊你的名为圣。','ad 名 + ın 你的 · kutsal 神圣 · kıl 使成为 + ın 被 + sın 愿'],
+['Egemenliğin gelsin.','愿你的国降临。','egemenlik 国度、主权 + in 你的（k 变成 ğ）· gel 来 + sin 愿'],
+['Gökte olduğu gibi, yeryüzünde de senin isteğin olsun.','愿你的旨意行在地上，如同行在天上。','gök + te 在天上 · olduğu gibi 如同 · yeryüzü 地上 + n + de 在 · de 也 · istek 心意 + in 你的 · olsun 愿成就'],
+['Gündelik ekmeğimizi bugün bize ver.','我们日用的饮食，今日赐给我们。','gündelik 每日的（gün 日）· ekmek 面包 + imiz 我们的 + i 宾格 · bugün 今天 · bize 给我们 · ver 给'],
+['Bize karşı suç işleyenleri bağışladığımız gibi, sen de bizim suçlarımızı bağışla.','免我们的债，如同我们免了人的债。','bize karşı 对我们 · suç 过犯 · işleyenler 犯…的人 + i · bağışla 饶恕 + dığımız gibi 如同我们… · sen de 你也 · suçlarımız 我们的过犯'],
+['Ayartılmamıza izin verme.','不叫我们遇见试探。','ayart 引诱 + ıl 被 + ma 变名词 + mız 我们的 + a · izin 许可 · verme 不要给'],
+['Bizi kötü olandan kurtar.','救我们脱离凶恶。','bizi 我们（宾格）· kötü 恶 · olan 那…的 + dan 从 · kurtar 拯救（和 kurtuluş 救恩同根）'],
+['Çünkü egemenlik, güç ve yücelik sonsuzlara dek senindir. Amin.','因为国度、权柄、荣耀，全是你的，直到永远。阿们！','çünkü 因为 · güç 权柄 · yücelik 荣耀 · sonsuzlara dek 直到永远 · senindir 是你的']];
+/* 福音桥梁 */
+const BR=[
+{h:'神爱你',tr:'Tanrı seni seviyor ve sana sonsuz yaşam vermek istiyor.',zh:'神爱你，要赐给你永远的生命。',ref:'Yuhanna 3:16 · 约翰福音 3:16',v:"Çünkü Tanrı dünyayı o kadar çok sevdi ki, biricik Oğlu'nu verdi. Öyle ki, O'na iman edenlerin hiçbiri mahvolmasın, hepsi sonsuz yaşama kavuşsun.",vz:'神爱世人，甚至将他的独生子赐给他们，叫一切信他的，不至灭亡，反得永生。'},
+{h:'罪把人和神隔开',tr:"Hepimiz günah işledik. Günah bizi Tanrı'dan ayırıyor.",zh:'我们都犯了罪，罪使我们与神隔绝。',ref:'Romalılar 6:23 · 罗马书 6:23',v:"Çünkü günahın ücreti ölüm, Tanrı'nın armağanı ise Rabbimiz Mesih İsa'da sonsuz yaşamdır.",vz:'因为罪的工价乃是死；惟有神的恩赐，在我们的主基督耶稣里，乃是永生。'},
+{h:'靠自己过不去',tr:'İyi işler, din ya da ahlak bu boşluğu kapatamaz.',zh:'善行、宗教、道德都填不满这道鸿沟。',ref:'Efesliler 2:8 · 以弗所书 2:8',v:"Çünkü iman yoluyla, lütufla kurtuldunuz. Bu sizin başarınız değil, Tanrı'nın armağanıdır.",vz:'你们得救是本乎恩，也因着信；这并不是出于自己，乃是神所赐的。'},
+{h:'耶稣就是那座桥',tr:"İsa Mesih bizim için haçta öldü ve dirildi. O, Tanrı'ya giden yoldur.",zh:'耶稣基督为我们死在十字架上，又复活了。他是到神那里去的路。',ref:'Yuhanna 14:6 · 约翰福音 14:6',v:"İsa, “Yol, gerçek ve yaşam Ben'im” dedi. “Benim aracılığım olmadan Baba'ya kimse gelemez.”",vz:'耶稣说："我就是道路、真理、生命；若不藉着我，没有人能到父那里去。"'},
+{h:'信靠他，走过去',tr:"İsa Mesih'e iman eden herkes kurtulur.",zh:'凡信耶稣基督的人都必得救。',ref:'Yuhanna 1:12 · 约翰福音 1:12',v:"Kendisini kabul edip adına iman edenlerin hepsine Tanrı'nın çocukları olma hakkını verdi.",vz:'凡接待他的，就是信他名的人，他就赐他们权柄，作神的儿女。'}];
+const BRQ=["Sen de İsa Mesih'e iman etmek ister misin?",'你也愿意相信耶稣基督吗？'];
+/* 主祷文与桥梁图的生词 */
+const FW=[
+['gök','天、天空','图像','ö 上面两个点像一双眼睛，抬头望天。','☁️'],
+['kutsal','神圣的','联想','第 9 课 Kutsal Ruh 圣灵、Kutsal Kitap 圣经。',''],
+['egemenlik','国度、主权','谐音','"诶，给门里"：诶，神给你开了国度的门。','👑'],
+['istek','心意、旨意','联想','和 istiyorum（我想要，第 4 课）同根：想要的东西 = 心意。',''],
+['yeryüzü','地上、世界','拆词','yer 地 + yüz 脸、表面 = 大地的表面。','🌍'],
+['bugün','今天','拆词','bu 这 + gün 日 = 这一天。',''],
+['bağışla','饶恕吧','谐音','"把赊啦"：把你赊的账都一笔勾销。',''],
+['suç','过犯','谐音','"输去"：犯了规，比赛就输去了。',''],
+['kötü','恶、坏','谐音','"苦土"：坏事像一地苦土。',''],
+['kurtar','拯救吧','联想','和 kurtuluş（救恩，第 10 课）同根。','🛟'],
+['insan','人','谐音','"印上"：神把自己的形像印上了人。','🧍'],
+['köprü','桥','谐音','"可扑噜"：可以扑噜噜跑过这座桥。','🌉'],
+['ölüm','死亡','图像','ö 像惊叫张大的嘴，"呃"一声倒下。',''],
+['sonsuz yaşam','永生','拆词','son 终点 + suz 没有 = 没有终点；yaşam 生命。','♾️'],
+['iyi işler','善行','拆词','iyi 好 + iş 工作 + ler 复数 = 好的工作。',''],
+['iman etmek','信靠','拆词','iman 信心 + etmek 做，和 dua etmek（祷告）一样的结构。','']];
+FW.forEach(w=>{M[w[0]]=[w[2],w[3],w[4]]});
+
+const PALACE0=['大门口','鞋柜','客厅沙发','电视','餐桌','冰箱','灶台','浴室镜子','床','窗台','阳台','书桌'];
+
+const ALLW=L.flatMap(l=>l.words);
+const WM={};ALLW.forEach(w=>{WM[w[0]]=w[1]});FW.forEach(w=>{if(!WM[w[0]])WM[w[0]]=w[1]});
+const IV=[0,1,2,4,7,15,30,60];
+const KEY='turkce-v1';
+let S={done:{},cards:{},streak:{last:0,n:0},xp:0,notes:{},palace:PALACE0.slice()};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
+
+const $=s=>document.querySelector(s);
+const main=$('#main');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLocaleLowerCase('tr').replace(/[.,!?'’]/g,'').replace(/\s+/g,' ').trim();
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function setSync(m){$('#sync').textContent=m}
+
+/* speech */
+let tts=null;
+const slowEl=$('#slow');
+try{slowEl.checked=localStorage.getItem(KEY+'-slow')==='1'}catch(e){}
+slowEl.addEventListener('change',()=>{try{localStorage.setItem(KEY+'-slow',slowEl.checked?'1':'0')}catch(e){}});
+function webSay(text){
+  try{const ss=window.speechSynthesis;if(!ss)throw 0;ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=slowEl.checked?.7:.95;
+  const v=ss.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){toast('这个浏览器无法朗读')}
+}
+const AUD={"a":"a0","araba":"a1","be":"a2","balık":"a3","ce":"a4","cami":"a5","çe":"a6","çay":"a7","de":"a8","deniz":"a9","e":"a10","ev":"a11","fe":"a12","fil":"a13","ge":"a14","göz":"a15","yumuşak ge":"a16","dağ":"a17","he":"a18","hayır":"a19","ı":"a20","ılık":"a21","i":"a22","iyi":"a23","je":"a24","jeton":"a25","ke":"a26","kedi":"a27","le":"a28","limon":"a29","me":"a30","masa":"a31","ne":"a32","nar":"a33","o":"a34","okul":"a35","ö":"a36","öğrenci":"a37","pe":"a38","para":"a39","re":"a40","renk":"a41","se":"a42","su":"a43","şe":"a44","şeker":"a45","te":"a46","tavuk":"a47","u":"a48","uçak":"a49","ü":"a50","üzüm":"a51","ve":"a52","var":"a53","ye":"a54","yol":"a55","ze":"a56","zaman":"a57","merhaba":"a58","günaydın":"a59","iyi akşamlar":"a60","nasılsın?":"a61","iyiyim":"a62","teşekkür ederim":"a63","lütfen":"a64","evet":"a65","hoşça kal":"a66","Merhaba, nasılsın?":"a67","İyiyim, teşekkür ederim.":"a68","ben":"a69","sen":"a70","adım":"a71","adın ne?":"a72","memnun oldum":"a73","nerelisin?":"a74","Çinliyim":"a75","Türk":"a76","öğrenciyim":"a77","öğretmen":"a78","Benim adım Ayşe.":"a79","Sen nerelisin?":"a80","Ben Çinliyim.":"a81","bir":"a82","iki":"a83","üç":"a84","dört":"a85","beş":"a86","altı":"a87","yedi":"a88","sekiz":"a89","dokuz":"a90","on":"a91","yirmi":"a92","yüz":"a93","bu":"a94","kaç para?":"a95","Bu kaç para?":"a96","On beş lira.":"a97","kahve":"a98","ekmek":"a99","peynir":"a100","yumurta":"a101","istiyorum":"a102","hesap":"a103","afiyet olsun":"a104","Bir çay lütfen.":"a105","Su istiyorum.":"a106","Hesap lütfen.":"a107","kitap":"a108","köpek":"a109","çocuk":"a110","kalem":"a111","kitaplar":"a112","evler":"a113","Kediler ve köpekler.":"a114","Çocuklar evde.":"a115","nerede?":"a116","burada":"a117","orada":"a118","tuvalet":"a119","otel":"a120","havalimanı":"a121","istasyon":"a122","yok":"a123","evde":"a124","otelde":"a125","Tuvalet nerede?":"a126","Burada su var mı?":"a127","Ben oteldeyim.":"a128","anne":"a129","baba":"a130","kardeş":"a131","eş":"a132","aile":"a133","arkadaş":"a134","annem":"a135","babam":"a136","arkadaşım":"a137","ailen":"a138","Bu benim annem.":"a139","Senin adın ne?":"a140","Arkadaşım Türk.":"a141","geliyorum":"a142","gidiyorum":"a143","yapıyorum":"a144","anlıyorum":"a145","anlamıyorum":"a146","konuşuyorum":"a147","biliyorum":"a148","bilmiyorum":"a149","Türkçe":"a150","biraz":"a151","tekrar":"a152","daha yavaş":"a153","Biraz Türkçe konuşuyorum.":"a154","Anlamıyorum, tekrar lütfen.":"a155","Daha yavaş lütfen.":"a156","Tanrı":"a157","İsa Mesih":"a158","Rab":"a159","Kutsal Ruh":"a160","Kutsal Kitap":"a161","İncil":"a162","kilise":"a163","dua":"a164","sevgi":"a165","iman":"a166","günah":"a167","haç":"a168","Amin":"a169","Tanrı sevgidir.":"a170","Kutsal Kitap okuyorum.":"a171","Kilise burada.":"a172","müjde":"a173","kurtuluş":"a174","lütuf":"a175","esenlik":"a176","vaftiz":"a177","kardeşim":"a178","inanıyorum":"a179","seviyor":"a180","dua ediyorum":"a181","birlikte":"a182","Tanrı seni kutsasın":"a183","Mesih dirildi!":"a184","Tanrı seni seviyor.":"a185","İsa Mesih'e inanıyorum.":"a186","Senin için dua ediyorum.":"a187","Birlikte dua edelim.":"a188","Göklerdeki Babamız,":"a189","Adın kutsal kılınsın.":"a190","Egemenliğin gelsin.":"a191","Gökte olduğu gibi, yeryüzünde de senin isteğin olsun.":"a192","Gündelik ekmeğimizi bugün bize ver.":"a193","Bize karşı suç işleyenleri bağışladığımız gibi, sen de bizim suçlarımızı bağışla.":"a194","Ayartılmamıza izin verme.":"a195","Bizi kötü olandan kurtar.":"a196","Çünkü egemenlik, güç ve yücelik sonsuzlara dek senindir. Amin.":"a197","Tanrı seni seviyor ve sana sonsuz yaşam vermek istiyor.":"a198","Çünkü Tanrı dünyayı o kadar çok sevdi ki, biricik Oğlu'nu verdi. Öyle ki, O'na iman edenlerin hiçbiri mahvolmasın, hepsi sonsuz yaşama kavuşsun.":"a199","Hepimiz günah işledik. Günah bizi Tanrı'dan ayırıyor.":"a200","Çünkü günahın ücreti ölüm, Tanrı'nın armağanı ise Rabbimiz Mesih İsa'da sonsuz yaşamdır.":"a201","İyi işler, din ya da ahlak bu boşluğu kapatamaz.":"a202","Çünkü iman yoluyla, lütufla kurtuldunuz. Bu sizin başarınız değil, Tanrı'nın armağanıdır.":"a203","İsa Mesih bizim için haçta öldü ve dirildi. O, Tanrı'ya giden yoldur.":"a204","İsa, “Yol, gerçek ve yaşam Ben'im” dedi. “Benim aracılığım olmadan Baba'ya kimse gelemez.”":"a205","İsa Mesih'e iman eden herkes kurtulur.":"a206","Kendisini kabul edip adına iman edenlerin hepsine Tanrı'nın çocukları olma hakkını verdi.":"a207","Sen de İsa Mesih'e iman etmek ister misin?":"a208","gök":"a209","kutsal":"a210","egemenlik":"a211","istek":"a212","yeryüzü":"a213","bugün":"a214","bağışla":"a215","suç":"a216","kötü":"a217","kurtar":"a218","insan":"a219","köprü":"a220","ölüm":"a221","sonsuz yaşam":"a222","iyi işler":"a223","iman etmek":"a224"};
+let curA=null;
+function say(text){
+  const f=AUD[text];
+  if(f){try{if(curA)curA.pause();const au=new Audio("audio/"+f+".mp3");curA=au;au.preservesPitch=true;au.playbackRate=slowEl.checked?.75:1;const pr=au.play();if(pr&&pr.catch)pr.catch(e=>{if(!e||e.name!=='AbortError')sayTTS(text)});return}catch(e){}}
+  sayTTS(text);
+}
+function sayTTS(text){
+  if(tts){tts.speak(text,{language:'tr',rate:slowEl.checked?.75:1}).catch(e=>{if(e&&e.code==='not_granted')tts=null;if(!e||e.code!=='viewer_stopped')webSay(text)});return}
+  webSay(text);
+}
+
+/* storage */
+let docRef=null,saving=false,pend=false,st;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(st);st=setTimeout(push,1200)}
+async function push(){
+  if(!docRef)return;if(saving){pend=true;return}
+  saving=true;setSync('正在保存…');
+  try{await docRef.set(JSON.parse(JSON.stringify(S)));setSync('进度已保存到你的账户，换设备也能接着学')}catch(e){setSync('云端保存失败，进度先存在本机')}
+  saving=false;if(pend){pend=false;push()}
+}
+function merge(r){
+  if(!r||typeof r!=='object')return;
+  for(const k in r.done||{})S.done[k]=Math.max(S.done[k]||0,+r.done[k]||0);
+  for(const k in r.cards||{}){const a=S.cards[k],b=r.cards[k];if(!a||b.b>a.b||(b.b===a.b&&b.d>a.d))S.cards[k]={b:+b.b||1,d:+b.d||day()}}
+  if(r.streak&&(r.streak.last>S.streak.last||(r.streak.last===S.streak.last&&r.streak.n>S.streak.n)))S.streak={last:+r.streak.last,n:+r.streak.n};
+  S.xp=Math.max(S.xp||0,+r.xp||0);
+  if(r.notes&&typeof r.notes==='object')for(const k in r.notes)if(!S.notes[k]&&typeof r.notes[k]==='string')S.notes[k]=r.notes[k];
+  if(Array.isArray(r.palace)&&r.palace.length===PALACE0.length&&JSON.stringify(S.palace)===JSON.stringify(PALACE0))S.palace=r.palace.map(String);
+}
+function bump(){const t=day();if(S.streak.last===t)return;S.streak.n=S.streak.last===t-1?S.streak.n+1:1;S.streak.last=t}
+
+/* stats */
+const due=()=>{const t=day();return Object.keys(S.cards).filter(k=>S.cards[k].d<=t)};
+function stats(){
+  const t=day();const n=S.streak.last>=t-1?S.streak.n:0;
+  $('#st-streak').textContent=n;$('#st-due').textContent=due().length;$('#st-words').textContent=Object.keys(S.cards).length;
+}
+
+/* lesson map */
+function viewMap(){
+  const next=L.find(l=>!S.done[l.id]);
+  main.innerHTML=`<h2>入门课程</h2><p class="mute">每课约 10 分钟：先看单词卡，再读一段语法，最后做练习。学过的单词会自动进入"复习"。</p>
+<ol class="path">${L.map(l=>{const d=S.done[l.id];return `<li class="${d?'done':''} ${next===l?'next':''}"><a href="#lesson-${l.id}"><span class="num">${d?'✓':l.id}</span><span><b class="tr">${l.tr}</b><small>第 ${l.id} 课 · ${l.zh} · ${l.words.length} 个词${d?' · 最好成绩 '+d+'%':''}</small></span>${next===l?'<em>继续</em>':''}</a></li>`}).join('')}</ol>`;
+}
+
+/* lesson engine */
+let LS=null;
+function startLesson(id){const l=L.find(x=>x.id===id);if(!l){location.hash='lessons';return}LS={l,phase:'learn',i:0};drawLesson(true)}
+function opts(w,k){
+  const pool=shuf(LS.l.words.filter(x=>x!==w)).concat(shuf(ALLW.filter(x=>!LS.l.words.includes(x))));
+  const out=[w];for(const x of pool){if(out.length>=4)break;if(!out.some(o=>o[k]===x[k]))out.push(x)}return shuf(out);
+}
+function buildQs(l){
+  const T=['zh','tr','listen','type'];
+  const qs=shuf(l.words).map((w,i)=>({t:T[i%4],w}));
+  const picked=shuf(qs).slice(0,Math.max(6,12-l.sents.length));
+  l.sents.forEach(s=>picked.push({t:'order',s}));
+  return shuf(picked).map(q=>{if(q.t==='zh')q.o=opts(q.w,1);if(q.t==='tr'||q.t==='listen')q.o=opts(q.w,0);if(q.t==='order')q.tok=shuf(q.s[0].split(' ').map((x,i)=>({x,i})));return q});
+}
+function drawLesson(auto){
+  redraw=()=>drawLesson();
+  const {l}=LS;const nw=l.words.length;let p=0,body='';
+  if(LS.phase==='learn'){
+    p=LS.i/(nw+14);const w=l.words[LS.i];
+    body=`<p class="prompt">新单词 ${LS.i+1} / ${nw}</p><div class="card"><div class="big tr">${w[0]}</div><button class="spk" data-say="${esc(w[0])}">▶ 听发音</button><div class="zh">${w[1]}</div>${w[2]?`<p class="note">${w[2]}</p>`:''}${hookHTML(w[0])}${editorHTML(w[0])}</div>
+<div class="row"><button class="ghost" data-act="prev" ${LS.i?'':'disabled'}>上一个</button><button class="pri" data-act="next">${LS.i<nw-1?'下一个':'看语法'}</button></div>`;
+    if(auto)say(w[0]);
+  }else if(LS.phase==='gram'){
+    p=nw/(nw+14);
+    body=`<h3 style="margin-top:0">锁链故事：把本课单词串成一部电影</h3><p class="story">${story(CH[l.id]||'')}</p><p class="mute" style="font-size:14px">读的时候闭上眼放一遍画面，每个画面拉出下一个。点单词可以听发音。</p><div class="gram">${l.gram}</div><h3>本课例句</h3><ul class="sents">${l.sents.map(s=>`<li><button class="spk" data-say="${esc(s[0])}" aria-label="朗读">▶</button><span><b class="tr">${esc(s[0])}</b><br><span class="mute">${s[1]}</span></span></li>`).join('')}</ul>
+<div class="row"><button class="ghost" data-act="back">回看单词</button><button class="pri" data-act="quiz">开始练习</button></div>`;
+  }else if(LS.phase==='quiz'){
+    const q=LS.qs[LS.qi];p=(nw+LS.qi)/(nw+LS.qs.length);
+    body=`<p class="prompt">练习 ${LS.qi+1} / ${LS.qs.length}</p>`+qHTML(q);
+    if(auto&&(q.t==='listen'||q.t==='zh'))say(q.w[0]);
+  }else{
+    p=1;const sc=Math.round(LS.right/LS.n*100);const nx=L.find(x=>x.id===l.id+1);
+    body=`<div class="card"><div class="big">${sc}%</div><div class="zh">第 ${l.id} 课完成</div><p class="note">第一次就答对 ${LS.right} / ${LS.n} 题。本课 ${nw} 个单词已加入复习，明天会提醒你复习。</p></div>
+<div class="row"><a class="ghost" href="#lessons" style="display:grid;place-items:center;text-decoration:none">回到课程</a>${nx?`<a class="pri" href="#lesson-${nx.id}" style="display:grid;place-items:center;text-decoration:none">下一课：${nx.zh}</a>`:'<a class="pri" href="#review" style="display:grid;place-items:center;text-decoration:none">去复习</a>'}</div>`;
+  }
+  main.innerHTML=`<p class="mute" style="margin:0"><a href="#lessons" style="color:inherit">课程</a> › 第 ${l.id} 课</p><h2><span class="tr">${l.tr}</span> · ${l.zh}</h2><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>${body}`;
+  const inp=$('#ans');if(inp&&!LS.ans)inp.focus();
+}
+function qHTML(q){
+  const a=LS.ans;let h='';
+  if(q.t==='zh')h=`<p class="prompt">这个词是什么意思？</p><p class="q tr">${q.w[0]} <button class="spk" data-say="${esc(q.w[0])}" aria-label="朗读">▶</button></p>`+optsHTML(q,1);
+  if(q.t==='tr')h=`<p class="prompt">用土耳其语怎么说？</p><p class="q">${q.w[1]}</p>`+optsHTML(q,0);
+  if(q.t==='listen')h=`<p class="prompt">听一听，选出你听到的词</p><button class="spk lg" data-say="${esc(q.w[0])}">▶ 再听一次</button>`+optsHTML(q,0);
+  if(q.t==='type')h=`<p class="prompt">拼写出这个词</p><p class="q">${q.w[1]} <button class="spk" data-say="${esc(q.w[0])}" aria-label="朗读">▶</button></p>
+<form id="tf"><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" ${a?'disabled':''} value="${a?esc(a.v):''}" placeholder="输入土耳其语"></form>
+<div class="keys">${'çğıiöşü'.split('').map(c=>`<button data-key="${c}" ${a?'disabled':''}>${c}</button>`).join('')}</div>${a?'':'<div class="row"><button class="pri" data-act="check">检查</button></div>'}`;
+  if(q.t==='order'){const b=LS.built||[];h=`<p class="prompt">点击单词，把句子排好</p><p class="q">${q.s[1]}</p><div class="built">${b.map(i=>`<button class="tok tr" data-un="${i}" ${a?'disabled':''}>${esc(q.tok[i].x)}</button>`).join('')}</div>
+<div class="toks">${q.tok.map((t,i)=>`<button class="tok tr ${b.includes(i)?'used':''}" data-tok="${i}" ${a?'disabled':''}>${esc(t.x)}</button>`).join('')}</div>${a?'':`<div class="row"><button class="pri" data-act="check" ${b.length===q.tok.length?'':'disabled'}>检查</button></div>`}`}
+  if(a)h+=`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?'答对了！':'正确答案：'}${a.ok?'':`<span class="tr">${esc(q.t==='order'?q.s[0]:q.w[0])}</span>`}${q.t!=='order'?` <span>· ${q.w[0]} ＝ ${q.w[1]}</span>`:''}</div>${!a.ok&&q.t!=='order'?hookHTML(q.w[0]):''}<div class="row"><button class="pri" data-act="cont" id="cont">继续</button></div>`;
+  return h;
+}
+function optsHTML(q,k){
+  const a=LS.ans;
+  return `<div class="opts">${q.o.map((o,i)=>{let c='';if(a){if(o===q.w)c='ok';else if(a.pick===i)c='bad'}return `<button class="opt ${k===0?'tr':''} ${c}" data-opt="${i}" ${a?'disabled':''}>${o[k]}</button>`}).join('')}</div>`;
+}
+function answer(ok,extra){
+  const q=LS.qs[LS.qi];LS.ans=Object.assign({ok},extra);
+  if(ok&&!q.retry)LS.right++;
+  if(!ok&&!q.retry){const c=Object.assign({},q,{retry:true});if(c.tok)c.tok=shuf(c.tok);LS.qs.push(c)}
+  if(ok)say(q.t==='order'?q.s[0]:q.w[0]);
+  drawLesson();const c=$('#cont');if(c)c.focus();
+}
+function finishLesson(){
+  const {l}=LS;const sc=Math.round(LS.right/LS.n*100);
+  S.done[l.id]=Math.max(S.done[l.id]||0,sc);S.xp=(S.xp||0)+10;
+  const t=day();l.words.forEach(w=>{if(!S.cards[w[0]])S.cards[w[0]]={b:1,d:t+1}});
+  bump();save();stats();LS.phase='done';drawLesson();
+}
+
+/* alphabet */
+let abSel=0;
+function viewAB(){
+  const a=AB[abSel];
+  main.innerHTML=`<h2>29 个字母</h2><p class="mute">点一个字母听它的例词。蓝绿色的是中文和英语里没有、要特别注意的字母。土耳其语没有 Q、W、X。</p>
+<div class="card abd"><div class="big tr">${a[0]}${a[1]}</div><div><b class="tr" style="font-size:22px">${a[4]}</b> · ${a[5]}</div><div>${a[3]}</div><div><button class="spk" data-say="${esc(a[4])}" style="margin:0">▶ 听例词</button> <button class="spk" data-say="${esc(a[2])}" style="margin:0;background:var(--red)">▶ 字母名 ${esc(a[2])}</button></div></div>
+<div class="ab">${AB.map((x,i)=>`<button class="tr ${SPECIAL.includes(x[0])?'sp':''} ${i===abSel?'on':''}" data-ab="${i}"><b>${x[0]}${x[1]}</b><small>${x[4]}</small></button>`).join('')}</div>
+<h3>最容易读错的三对</h3><table class="gram" style="width:100%;border-collapse:collapse"><tr><td class="tr"><b>I ı</b> 和 <b>İ i</b></td><td>有没有点是两个不同的字母，大写也保留点：İstanbul。</td></tr><tr><td class="tr"><b>C</b> 和 <b>Ç</b></td><td>c 读 j（cami 加米），ç 才读 ch（çay 柴）。</td></tr><tr><td class="tr"><b>S</b> 和 <b>Ş</b></td><td>s 是"丝"，ş 是"诗"。</td></tr></table>`;
+}
+
+/* review */
+let RV=null;
+function viewReview(){
+  redraw=viewReview;
+  const n=Object.keys(S.cards).length;
+  if(!n){main.innerHTML=`<h2>单词复习</h2><div class="empty"><p class="zh" style="margin:0">还没有要复习的单词</p><p class="mute">学完一课后，这课的单词会按"记得越牢，隔得越久"的节奏出现在这里。</p><a href="#lesson-1">开始第 1 课</a></div>`;return}
+  if(!RV||RV.end){const d=due();RV={list:shuf(d),i:0,show:false,ok:0,free:false,end:false}}
+  const cnt=IV.map(()=>0);Object.values(S.cards).forEach(c=>cnt[Math.min(c.b,IV.length-1)]++);const mx=Math.max(...cnt.slice(1),1);
+  const chart=`<div class="boxes">${cnt.slice(1).map(c=>`<div style="height:${Math.round(c/mx*100)}%" title="${c}"></div>`).join('')}</div><div class="boxl">${cnt.slice(1).map((c,i)=>`<span>${c}</span>`).join('')}</div><p class="mute" style="font-size:14px;margin:4px 0 0">从左到右：熟练度 1 → 7。每次记得，下次复习间隔就拉长（1、2、4、7、15、30、60 天）。</p>`;
+  let body='';
+  if(RV.i>=RV.list.length){
+    if(RV.list.length){bump();save();stats()}
+    body=`<div class="empty"><p class="zh" style="margin:0">${RV.list.length?`这一轮复习完了，记得 ${RV.ok} / ${RV.list.length}`:'今天没有到期的单词'}</p><p class="mute">${RV.free?'自由练习不会改变复习日程。':'明天再来，或者先自由练习一下。'}</p><button class="pri" data-act="free" style="padding:12px 22px">随机练 10 个词</button></div>`;
+  }else{
+    const w=RV.list[RV.i];
+    body=`<p class="prompt">${RV.free?'自由练习':'到期复习'} ${RV.i+1} / ${RV.list.length}</p><div class="card"><div class="big tr">${esc(w)}</div><button class="spk" data-say="${esc(w)}">▶ 听发音</button>${RV.show?`<div class="zh">${esc(WM[w]||'')}</div>${hookHTML(w)}${editorHTML(w)}`:''}</div>
+<div class="row">${RV.show?`<button class="ghost" data-rv="0">忘了</button><button class="ghost" data-rv="1">有点模糊</button><button class="pri" data-rv="2">记得</button>`:`<button class="pri" data-act="flip" id="flip">想一想，再看意思</button>`}</div>`;
+  }
+  main.innerHTML=`<h2>单词复习</h2>${body}<h3>你的单词熟练度</h3>${chart}`;
+}
+function rate(r){
+  const w=RV.list[RV.i];
+  if(!RV.free){const c=S.cards[w]||{b:1,d:day()};const t=day();
+    if(r===0){c.b=1;c.d=t;RV.list.push(w)}else if(r===1){c.d=t+1}else{c.b=Math.min(c.b+1,IV.length-1);c.d=t+IV[c.b]}
+    S.cards[w]=c;save();stats()}
+  if(r===2)RV.ok++;
+  RV.i++;RV.show=false;viewReview();
+  if(RV.i<RV.list.length)say(RV.list[RV.i]);
+}
+
+/* suffix tool */
+const VW='aeıioöuü',BK='aıou',HARD='fstkçşhp';
+const lastV=w=>{for(let i=w.length-1;i>=0;i--)if(VW.includes(w[i]))return w[i];return 'e'};
+const A2=w=>BK.includes(lastV(w))?'a':'e';
+const I4=w=>({a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'})[lastV(w)];
+const endV=w=>VW.includes(w.slice(-1));
+const syl=w=>[...w].filter(c=>VW.includes(c)).length;
+const vName=v=>BK.includes(v)?'后元音':'前元音';
+function soften(w){if(w.endsWith('nk'))return w.slice(0,-1)+'g';if(syl(w)<2)return w;const m={p:'b',ç:'c',k:'ğ'};const c=w.slice(-1);return m[c]?w.slice(0,-1)+m[c]:w}
+function build(root,o){
+  let cur=root,first=true;const parts=[{t:root,k:'root',n:'词根'}],why=[];
+  const add=(s,k,n,vs,y)=>{
+    if(first&&vs){const sw=soften(cur);if(sw!==cur){why.push(`多音节词以 ${cur.slice(-1)} 结尾，后面接元音时变软成 ${sw.slice(-1)}（${cur}→${sw}，常见规律，有例外）`);parts[0].t=sw;cur=sw}}
+    first=false;parts.push({t:s,k,n});why.push(`<b class="tr">${esc(s)}</b>（${n}）：${y}`);cur+=s;
+  };
+  if(o.pl){const v=lastV(cur);add('l'+A2(cur)+'r','pl','复数',false,`最后元音 ${v} 是${vName(v)} → l${A2(cur)}r`)}
+  if(o.pos){const v=endV(cur),lv=lastV(cur);const s=(v?'':I4(cur))+(o.pos==='1'?'m':'n');add(s,'pos',o.pos==='1'?'我的':'你的',!v,v?'词以元音结尾，直接加 '+s.slice(-1):`以辅音结尾，先加元音；最后元音 ${lv} → ${I4(cur)}`)}
+  if(o.cs){const c=cur.slice(-1),lv=lastV(cur),h=HARD.includes(c),v=endV(cur);let s,n,y,vs=false;
+    if(o.cs==='de'||o.cs==='den'){s=(h?'t':'d')+A2(cur)+(o.cs==='den'?'n':'');n=o.cs==='de'?'在…里':'从…';y=`${c} ${h?'是清辅音 → t':'不是清辅音 → d'}；最后元音 ${lv} 是${vName(lv)} → ${A2(cur)}`}
+    if(o.cs==='e'){s=(v?'y':'')+A2(cur);n='往…去';vs=!v;y=(v?'元音结尾，先加连接音 y；':'')+`最后元音 ${lv} → ${A2(cur)}`}
+    if(o.cs==='i'){s=(v?'y':'')+I4(cur);n='宾语';vs=!v;y=(v?'元音结尾，先加连接音 y；':'')+`四向和谐：${lv} → ${I4(cur)}`}
+    if(o.cs==='in'){s=(v?'n':'')+I4(cur)+'n';n='…的';vs=!v;y=(v?'元音结尾，先加连接音 n；':'')+`四向和谐：${lv} → ${I4(cur)}`}
+    add(s,'cs',n,vs,y)}
+  if(o.cop){const v=endV(cur),lv=lastV(cur);const s=o.cop==='1'?(v?'y':'')+I4(cur)+'m':'s'+I4(cur)+'n';add(s,'cop',o.cop==='1'?'我是':'你是',o.cop==='1'&&!v,(o.cop==='1'&&v?'元音结尾，先加连接音 y；':'')+`四向和谐：${lv} → ${I4(cur)}`)}
+  return {parts,why,word:cur};
+}
+let SO={root:'kitap',pl:false,pos:'1',cs:'de',cop:''};
+try{const j=JSON.parse(localStorage.getItem(KEY+'-suf')||'null');if(j)SO=Object.assign(SO,j)}catch(e){}
+const segs=[['pl','复数',[['','不加'],['1','-lAr 复数']]],['pos','所属',[['','不加'],['1','我的'],['2','你的']]],['cs','格',[['','不加'],['de','在…里 -DA'],['den','从… -DAn'],['e','往… -(y)A'],['i','宾语 -(y)I'],['in','…的 -(n)In']]],['cop','"是"',[['','不加'],['1','我是'],['2','你是']]]];
+function viewSuf(){
+  main.innerHTML=`<h2>词尾工具</h2><p class="mute">输入一个名词，选择要加的词尾，看元音和谐如何决定每个词尾的样子。</p>
+<form id="sf"><input type="text" id="root" value="${esc(SO.root)}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 ev、kitap、okul"></form>
+<div class="keys">${'çğıiöşü'.split('').map(c=>`<button data-rkey="${c}">${c}</button>`).join('')}${['ev','kitap','okul','göz','anne','çocuk','araba','kedi'].map(w=>`<button data-preset="${w}" class="tr" style="padding:0 12px">${w}</button>`).join('')}</div>
+<div class="ctl">${segs.map(([k,lab,os])=>`<div class="seg"><span>${lab}</span>${os.map(([v,t])=>`<button data-seg="${k}" data-v="${v}" class="${String(k==='pl'?(SO.pl?'1':''):SO[k])===v?'on':''}">${t}</button>`).join('')}</div>`).join('')}</div>
+<div id="sout"></div>
+<h3>元音和谐速查</h3><div class="harm"><div><b>二向（e / a）</b><br>复数、在…里、从…、往…<br><span class="tr">e i ö ü → e　　a ı o u → a</span></div><div><b>四向（i / ı / u / ü）</b><br>我的、你的、宾语、…的、我是<br><span class="tr">e i → i　a ı → ı　o u → u　ö ü → ü</span></div></div>`;
+  drawSuf();
+}
+function drawSuf(){
+  const root=norm($('#root').value).replace(/[^a-zçğıiöşü]/g,'');
+  SO.root=root;try{localStorage.setItem(KEY+'-suf',JSON.stringify(SO))}catch(e){}
+  const out=$('#sout');
+  if(!root||!/[aeıioöuü]/.test(root)){out.innerHTML='<p class="mute" style="margin-top:20px">请输入一个带元音的土耳其语名词。</p>';return}
+  const r=build(root,SO);
+  out.innerHTML=`<div class="card" style="margin-top:20px"><div class="pieces">${r.parts.map(p=>`<div class="pc k-${p.k}"><b class="tr">${esc(p.t)}</b><small>${p.n}</small></div>`).join('')}</div>
+<button class="spk" data-say="${esc(r.word)}">▶ 读 ${esc(r.word)}</button>${WM[root]?`<p class="note">${esc(root)} ＝ ${esc(WM[root])}</p>`:''}</div>
+${r.why.length?`<ol class="why">${r.why.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<p class="mute" style="font-size:14px">按常规规则推算。外来词（如 saat → saati）和少数单音节词有例外。</p>`;
+}
+
+/* memory aids */
+let NE=null,NEV='',AIR=null,sampleFn=null,redraw=()=>{};
+function hookHTML(tr){
+  const m=M[tr],n=S.notes[tr];if(!m&&!n)return '';
+  return `<div class="hook">${m&&m[2]?`<span class="pic" aria-hidden="true">${m[2]}</span>`:''}<div>${m?`<span class="tag">${m[0]}</span>${esc(m[1])}`:''}${n?`<div class="mine"><span class="tag t2">我的联想</span>${esc(n)}</div>`:''}</div></div>`;
+}
+function aiHTML(){
+  if(!AIR)return '';
+  if(AIR.loading)return '<p class="mute">AI 正在想…</p>';
+  if(AIR.err)return `<p class="mute">${esc(AIR.err)}</p>`;
+  return `<ul class="ai">${AIR.items.map((x,i)=>`<li><span class="tag">${esc(x.k)}</span><span class="t">${esc(x.t)}</span><button data-use="${i}">用这个</button></li>`).join('')}</ul><p class="mute" style="font-size:13px">AI 编的谐音和词源可能不准，挑一个顺眼的，改成你自己的话再保存。</p>`;
+}
+function editorHTML(tr){
+  if(NE!==tr)return `<button class="link" data-act="note-open" data-w="${esc(tr)}">${S.notes[tr]?'改我的联想':'写我自己的联想'}</button>`;
+  return `<div class="ed"><label for="mynote">给 <b class="tr">${esc(tr)}</b>（${esc(WM[tr]||'')}）写一个你自己的联想。自己想出来的画面最牢。</label><textarea id="mynote" rows="3" placeholder="比如：谐音、一个画面、像哪个你认识的词">${esc(NEV)}</textarea>
+<div class="row"><button class="ghost" data-act="note-cancel">取消</button>${sampleFn?'<button class="ghost" data-act="ai">让 AI 出几个主意</button>':''}<button class="pri" data-act="note-save">保存</button></div>${aiHTML()}</div>`;
+}
+async function aiHook(tr){
+  if(!sampleFn||(AIR&&AIR.loading))return;AIR={loading:true};redraw();
+  const prompt=`你是土耳其语记忆法教练，学生是零基础的中文母语者。请为土耳其语"${tr}"（意思：${WM[tr]||''}）编 3 个不同方法的记忆法：1 个谐音（用读音相近的中文词编一个有画面的小场景）、1 个夸张的图像场景、1 个拆词或联想（同源的英语词、词根、或常用土耳其语词）。每个不超过 45 个汉字，生动好记；谐音要贴近土耳其语真实发音；不要编造词源。只输出 JSON 数组，例如：[{"k":"谐音","t":"..."},{"k":"图像","t":"..."},{"k":"联想","t":"..."}]`;
+  try{
+    const v=await sampleFn.json(prompt,{modelTier:'quick'});
+    const items=(Array.isArray(v)?v:[]).filter(x=>x&&typeof x.t==='string').slice(0,4).map(x=>({k:String(x.k||'联想').slice(0,6),t:x.t.slice(0,140)}));
+    AIR=items.length?{items}:{err:'这次没想出来，再点一次试试'};
+  }catch(e){const ng=e&&e.code==='not_granted';AIR={err:ng?'AI 功能没有开启':'暂时想不出来，稍后再试'};if(ng)sampleFn=null}
+  if(NE===tr)redraw();
+}
+function story(t){return esc(t).replace(/\*\*(.+?)\*\*/g,(m,w)=>`<button class="sw" data-say="${w}" title="${esc(WM[w.replace(/&#39;/g,"'")]||'')}">${w}</button>`)}
+
+let PM={l:1,test:false,shown:[],edit:false};
+function viewMem(){
+  redraw=viewMem;
+  const l=L.find(x=>x.id===PM.l);const ws=l.words.slice(0,PALACE0.length);
+  const meth=[['谐音','用读音相近的中文编一句话：merhaba → "麦哈巴"。','每个单词卡下面'],['图像','把意思变成一个夸张、会动的画面，越荒诞越好记。','单词卡左边的小图'],['拆词与类比','把长词拆成学过的小块，或类比英语里同源的词：otel ≈ hotel。','单词卡、语法讲解'],['联想','连到你已经认识的东西：ne 就像中文的"呢"。','单词卡、"我的联想"'],['锁链故事','把一课单词按顺序串成一个故事，一个画面拉出下一个。','每课语法页最上面'],['数字桩','给 1 到 10 各配一个形状（1 蜡烛、2 鸭子……），再挂上土耳其语读音。','本页下面，第 3 课'],['记忆宫殿','沿着自己家走一条固定路线，把单词一个个放在路线的地点上。','本页下面']];
+  main.innerHTML=`<h2>记忆法</h2><p class="mute">七种方法已经用在了课程和复习里。最有效的是你自己想出来的联想：在任何单词卡上点"写我自己的联想"，它会跟着单词一起出现在复习里。</p>
+<div class="meth">${meth.map(m=>`<div><b>${m[0]}</b>${m[1]}<br><span class="mute">在哪里：${m[2]}</span></div>`).join('')}</div>
+<h3>记忆宫殿</h3><p class="mute" style="margin-top:0">选一课，把它的单词放进你家里的 ${PALACE0.length} 个地点。先看一遍每个地点的画面，再切到"走一遍"，只看地点，回想放在那里的单词。</p>
+<div class="seg" style="margin-top:8px">${L.map(x=>`<button data-pl="${x.id}" class="${x.id===PM.l?'on':''}">${x.id} ${x.zh}</button>`).join('')}</div>
+<div class="seg" style="margin-top:8px"><button data-pt="0" class="${PM.test?'':'on'}">看画面</button><button data-pt="1" class="${PM.test?'on':''}">走一遍（回想）</button><button data-act="pal-edit" class="${PM.edit?'on':''}">改成我家的地点</button></div>
+<ol class="pal">${ws.map((w,i)=>{const loc=S.palace[i]||PALACE0[i];const m=M[w[0]];const shown=PM.shown.includes(i);
+  const head=PM.edit?`<input type="text" id="pal-${i}" data-pal="${i}" value="${esc(loc)}" aria-label="地点 ${i+1}">`:`<span class="loc">${esc(loc)}</span>`;
+  const body=PM.test&&!shown?`<div><button class="reveal" data-rev="${i}">想好了，看答案</button></div>`:`<div><button class="sw" data-say="${esc(w[0])}">${esc(w[0])}</button> ${esc(w[1])}</div><div class="mute" style="font-size:15px">${m&&m[2]?m[2]+' ':''}在${esc(loc)}：${m?esc(m[1]):'想象这个东西放在这里。'}</div>`;
+  return `<li><span class="num">${i+1}</span><div>${head}${body}</div></li>`}).join('')}</ol>
+${l.words.length>PALACE0.length?`<p class="mute">这课还有 ${l.words.length-PALACE0.length} 个词没放进宫殿，可以在单词卡上用其他方法记。</p>`:''}
+<h3>数字桩：1 到 10</h3><p class="mute" style="margin-top:0">先记住形状：1 蜡烛、2 鸭子、3 耳朵、4 帆船、5 钩子、6 勺子、7 镰刀、8 葫芦、9 气球、10 球棒和球。再把土耳其语读音挂在形状上。点卡片听读音。</p>
+<div class="pegs">${['bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'].map((w,i)=>`<button data-say="${w}"><span class="pic" aria-hidden="true">${M[w][2]}</span><b class="tr">${i+1} · ${w}</b><br>${esc(M[w][1])}</button>`).join('')}</div>
+<h3>我的联想</h3>${Object.keys(S.notes).length?`<ul class="sents">${Object.keys(S.notes).map(k=>`<li><button class="spk" data-say="${esc(k)}" aria-label="朗读">▶</button><span><b class="tr">${esc(k)}</b> · ${esc(WM[k]||'')}<br><span class="mute">${esc(S.notes[k])}</span></span></li>`).join('')}</ul>`:'<p class="mute">还没有。在课程或复习的单词卡上点"写我自己的联想"。</p>'}`;
+}
+
+/* faith */
+let PRM='all',PRV=[],BS=0;
+function playSeq(arr,i,onLine){
+  i=i||0;if(i>=arr.length){if(onLine)onLine(-1);return}
+  const f=AUD[arr[i]];if(!f){playSeq(arr,i+1,onLine);return}
+  if(curA)curA.pause();const au=new Audio('audio/'+f+'.mp3');curA=au;au.preservesPitch=true;au.playbackRate=slowEl.checked?.75:1;
+  if(onLine)onLine(i);
+  au.onended=()=>{if(curA===au)setTimeout(()=>{if(curA===au)playSeq(arr,i+1,onLine)},350)};
+  au.play().catch(()=>{});
+}
+function cloze(t,i){
+  if(PRM==='all'||PRV.includes(i))return esc(t);
+  const ws=t.split(' ');
+  if(PRM==='none')return `<span class="gap">${esc(t)}</span>`;
+  return ws.map((w,k)=>{const m=w.match(/^(.+?)([.,!?]*)$/);const core=m[1],p=m[2];
+    if(PRM==='half')return k%2?`<span class="gap">${esc(core)}</span>${p}`:esc(w);
+    return `<span class="fl">${esc([...core][0])}</span>${'·'.repeat(Math.max(1,[...core].length-1))}${p}`}).join(' ');
+}
+function prHTML(){
+  return PR.map((l,i)=>`<li data-line="${i}"><button class="spk" data-pr="${i}" aria-label="朗读第 ${i+1} 句">▶</button><div><button class="rv" data-prrev="${i}"><span class="t tr">${cloze(l[0],i)}</span></button><div>${l[1]}</div>${PRM==='all'?`<div class="bd">${l[2]}</div>`:''}</div></li>`).join('');
+}
+function drawPR(){const el=$('#prl');if(el)el.innerHTML=prHTML();document.querySelectorAll('[data-prm]').forEach(b=>b.classList.toggle('on',b.dataset.prm===PRM))}
+function bridgeSVG(){
+  const lab=(x,y,t,z,c,min,anc)=>`<g data-min="${min}"><text x="${x}" y="${y}" text-anchor="${anc||'middle'}" font-size="13" font-weight="700" fill="${c}" font-family="Rubik,sans-serif">${t}</text><text x="${x}" y="${y+15}" text-anchor="${anc||'middle'}" font-size="11" fill="${c}">${z}</text></g>`;
+  return `<svg viewBox="0 0 360 230" role="img" aria-label="福音桥梁图：人和神之间隔着罪的深渊，十字架成为桥梁">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:light-dark(#dff2f5,#10232a)"/><stop offset="1" style="stop-color:light-dark(#f8f2f1,#1d1817)"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#ffe17a" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="230" fill="url(#sky)"/>
+<circle cx="300" cy="44" r="46" fill="url(#glow)"/>
+<path d="M0 104H132L124 140 130 180 120 230H0Z" fill="#9a7552"/><path d="M0 104H132L130 112H0Z" fill="#6e9a4a"/>
+<path d="M228 104H360V230H240L232 186 238 146Z" fill="#9a7552"/><path d="M228 104H360V112H230Z" fill="#6e9a4a"/>
+<path d="M132 112 124 140 130 180 120 230H240L232 186 238 146 230 112Z" style="fill:light-dark(#3b2a24,#090706)" data-min="2"/>
+${lab(66,74,'İnsan','人','currentColor',0)}${lab(296,74,'Tanrı','神','currentColor',0)}
+<g data-min="2"><text x="180" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#ff5a5f" font-family="Rubik,sans-serif">Günah 罪</text><text x="180" y="200" text-anchor="middle" font-size="12" fill="#ff8a8e">Ölüm 死亡</text></g>
+<g data-only="3" stroke="#c9a27a" stroke-width="5" stroke-linecap="round"><path d="M128 102 158 116"/><path d="M128 98 150 128"/><path d="M128 100 142 138"/></g>
+<g data-only="3" font-size="10" fill="currentColor"><text x="162" y="118">İyi işler 善行</text><text x="154" y="132">Din 宗教</text><text x="146" y="146">Ahlak 道德</text></g>
+<g data-min="4"><rect x="118" y="96" width="124" height="9" rx="2" fill="#7a4a24"/><rect x="175" y="34" width="10" height="66" rx="2" fill="#7a4a24"/><rect x="160" y="50" width="40" height="8" rx="2" fill="#7a4a24"/>
+<text x="180" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="Rubik,sans-serif">İsa Mesih · Haç 十字架</text></g>
+${lab(296,138,'Sonsuz yaşam','永生','#1f7a4a',5)}
+<g id="walker"><circle cx="66" cy="80" r="0"/><circle cx="66" cy="83" r="6" fill="#d90b16"/><path d="M66 89V100M66 92 59 97M66 92 73 97" stroke="#d90b16" stroke-width="3" stroke-linecap="round"/></g>
+</svg>`;
+}
+function drawBridge(){
+  const svg=$('.brw svg');if(!svg)return;const s=BS+1;
+  svg.querySelectorAll('[data-min]').forEach(e=>e.style.opacity=s>=+e.dataset.min?1:0);
+  svg.querySelectorAll('[data-only]').forEach(e=>e.style.opacity=s===+e.dataset.only?1:0);
+  $('#walker').style.transform=s>=5?'translateX(186px)':'none';
+  document.querySelectorAll('[data-bs]').forEach(b=>b.classList.toggle('on',+b.dataset.bs===BS));
+  const b=BR[BS];
+  $('#brp').innerHTML=`<h3 style="margin-top:4px">${s}. ${b.h}</h3><p style="margin:0"><button class="spk" data-say="${esc(b.tr)}" style="margin:0 8px 0 0;padding:4px 12px" aria-label="朗读">▶</button><b class="tr">${esc(b.tr)}</b><br><span class="mute">${b.zh}</span></p>
+<div class="verse"><div class="tr">${esc(b.v)} <button class="link" data-say="${esc(b.v)}" style="min-height:auto;margin:0">听</button></div><div class="mute">${b.vz}</div><div style="font-size:13px;color:var(--tq)">${b.ref}</div></div>
+${s===5?`<p style="margin:12px 0 0"><button class="spk" data-say="${esc(BRQ[0])}" style="margin:0 8px 0 0;padding:4px 12px" aria-label="朗读">▶</button><b class="tr">${esc(BRQ[0])}</b><br><span class="mute">${BRQ[1]} 最后可以这样温和地问一句。</span></p>`:''}
+<div class="row"><button class="ghost" data-act="br-prev" ${BS?'':'disabled'}>上一步</button><button class="pri" data-act="br-next" ${BS<4?'':'disabled'}>下一步</button></div>`;
+}
+function viewFaith(){
+  redraw=viewFaith;
+  const added=FW.every(w=>S.cards[w[0]]);
+  main.innerHTML=`<h2>主祷文 · Rab'bin Duası</h2><p class="mute">马太福音 6:9–13，土耳其语新译本（Yeni Çeviri）。先逐句跟读，再切换背诵模式，一步步把词遮住。被遮住的句子点一下就能看答案。</p>
+<div class="seg"><button data-prm="all">全文和拆词</button><button data-prm="half">遮一半</button><button data-prm="first">只留首字母</button><button data-prm="none">全部遮住</button><button data-act="pr-all" style="border-color:var(--tq)">▶ 整篇朗读</button></div>
+<ol class="prl" id="prl"></ol>
+<p class="mute" style="font-size:14px">第 9 句是传统的结尾颂赞，很多圣经译本把它放在注脚里。</p>
+<h2 style="margin-top:36px">福音桥梁图 · Köprü</h2><p class="mute">一步一步讲：神爱人 → 罪隔开 → 靠自己过不去 → 耶稣是桥 → 信靠他走过去。每一步都有一句简单的土耳其语，可以先背下来。</p>
+<div class="brw">${bridgeSVG()}</div>
+<div class="steps">${BR.map((b,i)=>`<button data-bs="${i}">${i+1}</button>`).join('')}</div>
+<div id="brp"></div>
+<p class="mute" style="font-size:14px">经文按土耳其语新译本和中文和合本录入，第一次给人看之前，请对照纸本圣经核对一遍。</p>
+<h3>这两部分的生词</h3><ul class="sents">${FW.map(w=>`<li><button class="spk" data-say="${esc(w[0])}" aria-label="朗读">▶</button><span><b class="tr">${esc(w[0])}</b> · ${w[1]}<br><span class="mute">${w[2]}：${w[3]}</span></span></li>`).join('')}</ul>
+<div class="row"><button class="pri" data-act="fw-add" ${added?'disabled':''}>${added?'已加入复习':'把这 '+FW.length+' 个词加入复习'}</button></div>`;
+  drawPR();drawBridge();
+}
+
+/* router */
+function route(){
+  NE=null;AIR=null;
+  const h=location.hash.slice(1)||'lessons';const m=h.match(/^lesson-(\d+)$/);
+  const r=m?'lessons':h;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  if(m)startLesson(+m[1]);else if(h==='alphabet')viewAB();else if(h==='review'){RV=null;viewReview()}else if(h==='suffix')viewSuf();else if(h==='memory')viewMem();else if(h==='faith')viewFaith();else viewMap();
+  stats();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* events */
+main.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.prm){PRM=d.prm;PRV=[];drawPR();return}
+  if(d.pr!==undefined){const i=+d.pr;playSeq([PR[i][0]],0,k=>document.querySelectorAll('.prl li').forEach((li,j)=>li.classList.toggle('cur',k>=0&&j===i)));return}
+  if(d.prrev!==undefined){const i=+d.prrev;if(!PRV.includes(i)){PRV.push(i);drawPR()}say(PR[i][0]);return}
+  if(d.act==='pr-all'){playSeq(PR.map(l=>l[0]),0,k=>document.querySelectorAll('.prl li').forEach((li,j)=>li.classList.toggle('cur',j===k)));return}
+  if(d.bs!==undefined){BS=+d.bs;drawBridge();return}
+  if(d.act==='br-prev'){if(BS>0){BS--;drawBridge()}return}
+  if(d.act==='br-next'){if(BS<4){BS++;drawBridge()}return}
+  if(d.act==='fw-add'){const t=day();FW.forEach(w=>{if(!S.cards[w[0]])S.cards[w[0]]={b:1,d:t+1}});save();stats();viewFaith();toast('已加入复习，明天开始出现');return}
+  if(d.say!==undefined){say(d.say);return}
+  if(d.ab!==undefined){abSel=+d.ab;viewAB();say(AB[abSel][4]);return}
+  if(d.rv!==undefined){rate(+d.rv);return}
+  if(d.preset){$('#root').value=d.preset;drawSuf();return}
+  if(d.rkey){const i=$('#root');i.value+=d.rkey;i.focus();drawSuf();return}
+  if(d.seg){if(d.seg==='pl')SO.pl=d.v==='1';else SO[d.seg]=d.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawSuf();return}
+  if(d.act==='flip'){RV.show=true;viewReview();say(RV.list[RV.i]);return}
+  if(d.act==='free'){const k=Object.keys(S.cards);RV={list:shuf(k).slice(0,10),i:0,show:false,ok:0,free:true,end:false};viewReview();say(RV.list[0]);return}
+  if(d.act==='note-open'){NE=d.w;NEV=S.notes[d.w]||'';AIR=null;redraw();const t=$('#mynote');if(t)t.focus();return}
+  if(d.act==='note-cancel'){NE=null;AIR=null;redraw();return}
+  if(d.act==='note-save'){const v=NEV.trim().slice(0,300);if(v)S.notes[NE]=v;else delete S.notes[NE];NE=null;AIR=null;save();redraw();toast(v?'已保存，复习时会看到':'已删除');return}
+  if(d.act==='ai'){aiHook(NE);return}
+  if(d.use!==undefined&&AIR&&AIR.items){NEV=AIR.items[+d.use].t;const t=$('#mynote');if(t){t.value=NEV;t.focus()}return}
+  if(d.pl){PM={l:+d.pl,test:PM.test,shown:[],edit:PM.edit};viewMem();return}
+  if(d.pt!==undefined){PM.test=d.pt==='1';PM.shown=[];PM.edit=false;viewMem();return}
+  if(d.act==='pal-edit'){PM.edit=!PM.edit;PM.test=false;viewMem();return}
+  if(d.rev!==undefined){PM.shown.push(+d.rev);viewMem();const w=L.find(x=>x.id===PM.l).words[+d.rev];if(w)say(w[0]);return}
+  if(!LS)return;
+  if(d.act==='prev'){LS.i--;drawLesson(true)}
+  else if(d.act==='next'){if(LS.i<LS.l.words.length-1){LS.i++;drawLesson(true)}else{LS.phase='gram';drawLesson()}}
+  else if(d.act==='back'){LS.phase='learn';LS.i=0;drawLesson(true)}
+  else if(d.act==='quiz'){LS.qs=buildQs(LS.l);LS.n=LS.qs.length;LS.qi=0;LS.right=0;LS.ans=null;LS.built=[];LS.phase='quiz';drawLesson(true)}
+  else if(d.opt!==undefined){const q=LS.qs[LS.qi];answer(q.o[+d.opt]===q.w,{pick:+d.opt})}
+  else if(d.key){const i=$('#ans');i.value+=d.key;i.focus()}
+  else if(d.tok!==undefined){LS.built.push(+d.tok);drawLesson()}
+  else if(d.un!==undefined){LS.built=LS.built.filter(x=>x!==+d.un);drawLesson()}
+  else if(d.act==='check'){const q=LS.qs[LS.qi];
+    if(q.t==='type'){const v=$('#ans').value;if(!v.trim())return;answer(norm(v)===norm(q.w[0]),{v})}
+    else answer(LS.built.map(i=>q.tok[i].x).join(' ')===q.s[0],{})}
+  else if(d.act==='cont'){LS.qi++;LS.ans=null;LS.built=[];if(LS.qi>=LS.qs.length)finishLesson();else drawLesson(true)}
+});
+main.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='tf'){const c=main.querySelector('[data-act=check]');if(c)c.click()}});
+main.addEventListener('input',e=>{if(e.target.id==='root')drawSuf();if(e.target.id==='mynote')NEV=e.target.value});
+main.addEventListener('change',e=>{const i=e.target.dataset.pal;if(i!==undefined){S.palace[+i]=e.target.value.trim().slice(0,30)||PALACE0[+i];save()}});
+
+route();
+
+/* account sync */
+(async()=>{
+  const c=window.claude;if(!c||!c.use)return;
+  const to=setTimeout(()=>setSync('暂时连不上账户，进度先存在本机'),10000);
+  try{
+    const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+    if(!db||!user){clearTimeout(to);return}
+    const id=await user.id();docRef=db.doc('data/users/'+id+'/progress');
+    const snap=await docRef.get();clearTimeout(to);
+    const remote=snap.exists?JSON.stringify(snap.data()):'';
+    if(snap.exists)merge(snap.data());
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    const fresh=!(snap.metadata&&snap.metadata.fromCache);
+    const hasLocal=Object.keys(S.cards).length||Object.keys(S.done).length;
+    if(fresh&&hasLocal&&JSON.stringify(S)!==remote)push();
+    else setSync('进度已保存到你的账户，换设备也能接着学');
+    if(!LS||LS.phase==='done')route();else stats();
+  }catch(e){clearTimeout(to);setSync('进度先存在本机')}
+})();
+window.claude?.use?.('tts')?.then(t=>{if(t)tts=t}).catch(()=>{});
+window.claude?.use?.('sample')?.then(f=>{if(f){sampleFn=f;if(NE)redraw()}}).catch(()=>{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d90b16">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Noto Sans SC",sy
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--tq);outline-offset:2px}
-header{background:var(--red);color:#fff;padding:22px max(5vw,16px) 0;position:relative;overflow:hidden}
+header{background:var(--red);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));position:relative;overflow:hidden}
 header svg.tile{position:absolute;right:-30px;top:-30px;width:240px;height:240px;opacity:.16;pointer-events:none}
 .top{max-width:900px;margin:0 auto;position:relative}
 h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700}
@@ -39,7 +39,7 @@ nav{display:flex;gap:4px;max-width:900px;margin:0 auto;overflow-x:auto}
 nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:500;min-height:44px}
 nav a.on{background:var(--bg);color:var(--red)}
 :root[data-theme=dark] nav a.on,:root:not([data-theme=light]) nav a.on{color:light-dark(var(--red),#fff)}
-main{max-width:900px;margin:0 auto;padding:24px max(5vw,16px) 64px}
+main{max-width:900px;margin:0 auto;padding:24px max(5vw,16px) calc(64px + env(safe-area-inset-bottom,0px))}
 h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0 0 8px}
 h3{font-size:19px;margin:22px 0 6px}
 .mute{color:var(--mute)}
@@ -614,7 +614,7 @@ function viewReview(){
     body=`<p class="prompt">${RV.free?'自由练习':'到期复习'} ${RV.i+1} / ${RV.list.length}</p><div class="card"><div class="big tr">${esc(w)}</div><button class="spk" data-say="${esc(w)}">▶ 听发音</button>${RV.show?`<div class="zh">${esc(WM[w]||'')}</div>${hookHTML(w)}${editorHTML(w)}`:''}</div>
 <div class="row">${RV.show?`<button class="ghost" data-rv="0">忘了</button><button class="ghost" data-rv="1">有点模糊</button><button class="pri" data-rv="2">记得</button>`:`<button class="pri" data-act="flip" id="flip">想一想，再看意思</button>`}</div>`;
   }
-  main.innerHTML=`<h2>单词复习</h2>${body}<h3>你的单词熟练度</h3>${chart}`;
+  main.innerHTML=`<h2>单词复习</h2>${body}<h3>你的单词熟练度</h3>${chart}${remindHTML()}`;
 }
 function rate(r){
   const w=RV.list[RV.i];
@@ -722,6 +722,25 @@ ${l.words.length>PALACE0.length?`<p class="mute">这课还有 ${l.words.length-P
 <h3>数字桩：1 到 10</h3><p class="mute" style="margin-top:0">先记住形状：1 蜡烛、2 鸭子、3 耳朵、4 帆船、5 钩子、6 勺子、7 镰刀、8 葫芦、9 气球、10 球棒和球。再把土耳其语读音挂在形状上。点卡片听读音。</p>
 <div class="pegs">${['bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'].map((w,i)=>`<button data-say="${w}"><span class="pic" aria-hidden="true">${M[w][2]}</span><b class="tr">${i+1} · ${w}</b><br>${esc(M[w][1])}</button>`).join('')}</div>
 <h3>我的联想</h3>${Object.keys(S.notes).length?`<ul class="sents">${Object.keys(S.notes).map(k=>`<li><button class="spk" data-say="${esc(k)}" aria-label="朗读">▶</button><span><b class="tr">${esc(k)}</b> · ${esc(WM[k]||'')}<br><span class="mute">${esc(S.notes[k])}</span></span></li>`).join('')}</ul>`:'<p class="mute">还没有。在课程或复习的单词卡上点"写我自己的联想"。</p>'}`;
+}
+
+/* 每日提醒（仅 iOS App 内） */
+const CapN=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications||null}catch(e){return null}})();
+function remindHTML(){
+  if(!CapN)return '';const r=S.remind||{on:false,t:'20:00'};
+  return `<h3>每日提醒</h3><div class="seg" style="align-items:center"><label style="display:flex;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="rm-on" ${r.on?'checked':''} style="width:22px;height:22px;accent-color:var(--red)">每天提醒我复习</label><input type="time" id="rm-t" value="${esc(r.t)}" style="font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:inherit"></div>`;
+}
+async function setRemind(){
+  const on=$('#rm-on').checked,t=$('#rm-t').value||'20:00';
+  try{
+    await CapN.cancel({notifications:[{id:1}]}).catch(()=>{});
+    if(on){const p=await CapN.requestPermissions();if(p.display!=='granted'){$('#rm-on').checked=false;toast('请在"设置 › 通知"里允许本 App 发通知');S.remind={on:false,t};save();return}
+      const [h,m]=t.split(':').map(Number);
+      await CapN.schedule({notifications:[{id:1,title:'该复习土耳其语了',body:'花 5 分钟，把今天到期的单词复习一遍。',schedule:{on:{hour:h,minute:m},repeats:true,allowWhileIdle:true}}]});
+      toast('已设置：每天 '+t+' 提醒');
+    }else toast('已关闭提醒');
+    S.remind={on,t};save();
+  }catch(e){toast('提醒设置失败')}
 }
 
 /* faith */
@@ -850,7 +869,7 @@ main.addEventListener('click',e=>{
 });
 main.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='tf'){const c=main.querySelector('[data-act=check]');if(c)c.click()}});
 main.addEventListener('input',e=>{if(e.target.id==='root')drawSuf();if(e.target.id==='mynote')NEV=e.target.value});
-main.addEventListener('change',e=>{const i=e.target.dataset.pal;if(i!==undefined){S.palace[+i]=e.target.value.trim().slice(0,30)||PALACE0[+i];save()}});
+main.addEventListener('change',e=>{if((e.target.id==='rm-on'||e.target.id==='rm-t')&&CapN){setRemind();return}const i=e.target.dataset.pal;if(i!==undefined){S.palace[+i]=e.target.value.trim().slice(0,30)||PALACE0[+i];save()}});
 
 route();
 

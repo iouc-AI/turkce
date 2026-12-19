@@ -1,0 +1,12 @@
+{
+  "appId": "com.iouc.turkce",
+  "appName": "土耳其语从零开始",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#d90b16"
+  },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#d90b16" }
+  }
+}
